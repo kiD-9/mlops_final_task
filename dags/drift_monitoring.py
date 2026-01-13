@@ -5,20 +5,23 @@ import pandas as pd
 import numpy as np
 import logging
 import os
-from pycaret.classification import setup, compare_models, finalize_model, save_model
+import mlflow
+from pycaret.classification import setup, compare_models, finalize_model, save_model, pull
+
+mlflow.set_tracking_uri("http://mlflow:5000")
+mlflow.set_experiment("/iris_drift_detection")
 
 dag = DAG(
     'iris_drift_monitoring',
     default_args={'retries': 2},
-    description='Daily Iris data drift check and PyCaret retraining',
+    description='Daily Iris data drift check, PyCaret retraining + MLflow registry',
     schedule_interval='@daily',
     start_date=days_ago(1),
     catchup=False,
-    tags=['mlops', 'drift', 'iris']
+    tags=['mlops', 'drift', 'iris', 'mlflow']
 )
 
 def psi(expected, actual, buckets=10):
-    """Population Stability Index"""
     expected = np.array(expected)
     actual = np.array(actual)
     
@@ -40,7 +43,7 @@ def load_iris_data(**context):
     context['ti'].xcom_push(key='reference_data', value=reference.to_dict('records'))
     context['ti'].xcom_push(key='current_data', value=current.to_dict('records'))
     context['ti'].xcom_push(key='features', value=reference.drop('species', axis=1).columns.tolist())
-    logging.info(f"✓ Loaded {len(reference)} ref, {len(current)} current samples")
+    logging.info(f"Loaded {len(reference)} ref, {len(current)} current samples")
 
 def check_drift(**context):
     ref_records = context['ti'].xcom_pull(key='reference_data')
@@ -67,36 +70,79 @@ def check_drift(**context):
     
     return 'retrain_model' if drift_detected else 'no_drift'
 
-def retrain_iris_model(**context):
+def retrain_and_log_mlflow(**context):
     cur_records = context['ti'].xcom_pull(key='current_data')
     current = pd.DataFrame(cur_records)
+
+    with mlflow.start_run(run_name="iris_retrained"):
+        logging.info("Starting PyCaret retraining with MLflow...")
+        
+        s = setup(
+            data=current, 
+            target='species', 
+            train_size=0.8, 
+            session_id=123,
+            verbose=False
+        )
+        
+        best_model = compare_models(n_select=1)
+        final_model = finalize_model(best_model)
+        
+        metrics_df = pull()
+        accuracy = float(metrics_df['Accuracy'].iloc[0])
+        recall = float(metrics_df['Recall'].iloc[0])
     
-    logging.info("🚀 Starting PyCaret retraining...")
+        mlflow.log_params(best_model.get_params())
+        mlflow.log_metric("Accuracy", accuracy)
+        mlflow.log_metric("Recall", recall)
+        
+        mlflow.sklearn.log_model(final_model, "iris_model")
+        
+        save_model(final_model, '/models/iris_retrained.pkl')
+        
+        run_id = mlflow.active_run().info.run_id
+        model_uri = f"runs:/{run_id}/iris_model"
+        
+        context['ti'].xcom_push(key='mlflow_run_id', value=run_id)
+        context['ti'].xcom_push(key='model_uri', value=model_uri)
+        context['ti'].xcom_push(key='accuracy', value=accuracy)
+        
+        logging.info(f"✅ MLflow run: {run_id}")
+        logging.info(f"✅ Model URI: {model_uri}")
+
+def register_staging_model(**context):
+    run_id = context['ti'].xcom_pull(key='mlflow_run_id')
+    model_uri = context['ti'].xcom_pull(key='model_uri')
+    accuracy = context['ti'].xcom_pull(key='accuracy')
     
-    s = setup(
-        data=current, 
-        target='species', 
-        train_size=0.8, 
-        session_id=123,
-        log_experiment=True,
-        verbose=False
-    )
+    logging.info(f"Registering model from run {run_id} with accuracy {accuracy:.4f}")
     
-    best_model = compare_models(n_select=1)
-    final_model = finalize_model(best_model)
+    client = mlflow.MlflowClient()
+    model_name = "IrisClassifier"
     
-    # Сохранить
-    save_model(final_model, '/models/iris_retrained.pkl')
-    logging.info("✅ PyCaret model retrained and saved!")
+    if accuracy > 0.95:
+        model_version = mlflow.register_model(model_uri, model_name)
+        
+        client.transition_model_version_stage(
+            name=model_name,
+            version=model_version.version,
+            stage="staging"
+        )
+        
+        context['ti'].xcom_push(key='model_version', value=model_version.version)
+        logging.info(f"Model {model_version.version} registered and moved to STAGING")
+    else:
+        logging.warning(f"Model accuracy {accuracy:.4f} too low, skipping registration")
 
 def no_drift(**context):
     psi_val = context['ti'].xcom_pull(key='max_psi')
-    logging.info(f"✅ No drift. Max PSI: {psi_val:.4f}")
+    logging.info(f"No drift. Max PSI: {psi_val:.4f}")
 
-# Задачи
 load_task = PythonOperator(task_id='load_iris_data', python_callable=load_iris_data, dag=dag)
 check_task = BranchPythonOperator(task_id='check_drift', python_callable=check_drift, dag=dag)
-retrain_task = PythonOperator(task_id='retrain_model', python_callable=retrain_iris_model, dag=dag)
+retrain_task = PythonOperator(task_id='retrain_model', python_callable=retrain_and_log_mlflow, dag=dag)
+register_task = PythonOperator(task_id='register_staging', python_callable=register_staging_model, dag=dag)
 no_drift_task = PythonOperator(task_id='no_drift', python_callable=no_drift, dag=dag)
 
 load_task >> check_task >> [retrain_task, no_drift_task]
+retrain_task >> register_task

@@ -1,0 +1,141 @@
+[2026-01-13T18:50:49.752+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-01-13T18:50:49.904+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: iris_drift_monitoring.retrain_model manual__2026-01-13T18:44:07.410383+00:00 [queued]>
+[2026-01-13T18:50:49.911+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: iris_drift_monitoring.retrain_model manual__2026-01-13T18:44:07.410383+00:00 [queued]>
+[2026-01-13T18:50:49.912+0000] {taskinstance.py:2306} INFO - Starting attempt 2 of 3
+[2026-01-13T18:50:49.921+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): retrain_model> on 2026-01-13 18:44:07.410383+00:00
+[2026-01-13T18:50:49.929+0000] {standard_task_runner.py:64} INFO - Started process 2051 to run task
+[2026-01-13T18:50:49.931+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'iris_drift_monitoring', 'retrain_model', 'manual__2026-01-13T18:44:07.410383+00:00', '--job-id', '11', '--raw', '--subdir', 'DAGS_FOLDER/drift_monitoring.py', '--cfg-path', '/tmp/tmpbnmpana7']
+[2026-01-13T18:50:49.932+0000] {standard_task_runner.py:91} INFO - Job 11: Subtask retrain_model
+[2026-01-13T18:50:49.979+0000] {task_command.py:426} INFO - Running <TaskInstance: iris_drift_monitoring.retrain_model manual__2026-01-13T18:44:07.410383+00:00 [running]> on host b24b1326b80f
+[2026-01-13T18:50:50.036+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='iris_drift_monitoring' AIRFLOW_CTX_TASK_ID='retrain_model' AIRFLOW_CTX_EXECUTION_DATE='2026-01-13T18:44:07.410383+00:00' AIRFLOW_CTX_TRY_NUMBER='2' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-01-13T18:44:07.410383+00:00'
+[2026-01-13T18:50:50.038+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-01-13T18:50:50.089+0000] {logging_mixin.py:188} WARNING - 2026/01/13 18:50:50 WARNING mlflow.utils.git_utils: Failed to import Git (the Git executable is probably not on your PATH), so Git SHA is not available. Error: Failed to initialize: Bad git executable.
+The git executable must be specified in one of the following ways:
+    - be included in your $PATH
+    - be set via $GIT_PYTHON_GIT_EXECUTABLE
+    - explicitly set via git.refresh(<full-path-to-git-executable>)
+
+All git commands will error until this is rectified.
+
+This initial message can be silenced or aggravated in the future by setting the
+$GIT_PYTHON_REFRESH environment variable. Use one of the following values:
+    - quiet|q|silence|s|silent|none|n|0: for no message or exception
+    - warn|w|warning|log|l|1: for a warning message (logging level CRITICAL, displayed by default)
+    - error|e|exception|raise|r|2: for a raised exception
+
+Example:
+    export GIT_PYTHON_REFRESH=quiet
+[2026-01-13T18:50:50.112+0000] {drift_monitoring.py:78} INFO - Starting PyCaret retraining with MLflow...
+[2026-01-13T18:50:53.268+0000] {logging_mixin.py:188} WARNING - Processing:   0%|          | 0/69 [00:00<?, ?it/s]
+[2026-01-13T18:50:53.646+0000] {logging_mixin.py:188} WARNING - Processing:   7%|7         | 5/69 [00:00<00:04, 13.22it/s]
+[2026-01-13T18:50:53.809+0000] {logging_mixin.py:188} WARNING - Processing:  10%|#         | 7/69 [00:00<00:04, 12.86it/s]
+[2026-01-13T18:50:54.136+0000] {logging_mixin.py:188} WARNING - Processing:  13%|#3        | 9/69 [00:00<00:06,  9.34it/s]
+[2026-01-13T18:50:54.310+0000] {logging_mixin.py:188} WARNING - Processing:  16%|#5        | 11/69 [00:01<00:05,  9.96it/s]
+[2026-01-13T18:50:54.608+0000] {logging_mixin.py:188} WARNING - Processing:  19%|#8        | 13/69 [00:01<00:06,  8.63it/s]
+[2026-01-13T18:50:54.779+0000] {logging_mixin.py:188} WARNING - Processing:  22%|##1       | 15/69 [00:01<00:05,  9.40it/s]
+[2026-01-13T18:50:55.078+0000] {logging_mixin.py:188} WARNING - Processing:  25%|##4       | 17/69 [00:01<00:06,  8.35it/s]
+[2026-01-13T18:50:55.281+0000] {logging_mixin.py:188} WARNING - Processing:  28%|##7       | 19/69 [00:02<00:05,  8.75it/s]
+[2026-01-13T18:50:55.758+0000] {logging_mixin.py:188} WARNING - Processing:  30%|###       | 21/69 [00:02<00:07,  6.58it/s]
+[2026-01-13T18:50:55.924+0000] {logging_mixin.py:188} WARNING - Processing:  33%|###3      | 23/69 [00:02<00:06,  7.63it/s]
+[2026-01-13T18:50:56.170+0000] {logging_mixin.py:188} WARNING - Processing:  36%|###6      | 25/69 [00:02<00:05,  7.78it/s]
+[2026-01-13T18:50:56.338+0000] {logging_mixin.py:188} WARNING - Processing:  39%|###9      | 27/69 [00:03<00:04,  8.68it/s]
+[2026-01-13T18:50:56.520+0000] {local_task_job_runner.py:124} ERROR - Received SIGTERM. Terminating subprocesses
+[2026-01-13T18:50:56.530+0000] {process_utils.py:132} INFO - Sending 15 to group 2051. PIDs of all processes in the group: [2051]
+[2026-01-13T18:50:56.535+0000] {process_utils.py:87} INFO - Sending the signal 15 to group 2051
+[2026-01-13T18:50:56.537+0000] {taskinstance.py:2611} ERROR - Received SIGTERM. Terminating subprocesses.
+[2026-01-13T18:50:56.592+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-01-13T18:50:56.600+0000] {taskinstance.py:2905} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 401, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/python.py", line 235, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/python.py", line 252, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/dags/drift_monitoring.py", line 88, in retrain_and_log_mlflow
+    best_model = compare_models(n_select=1)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/pycaret/utils/generic.py", line 964, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/pycaret/classification/functional.py", line 814, in compare_models
+    return _CURRENT_EXPERIMENT.compare_models(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/pycaret/classification/oop.py", line 1180, in compare_models
+    return_values = super().compare_models(
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/pycaret/internal/pycaret_experiment/supervised_experiment.py", line 794, in compare_models
+    model, model_fit_time = self._create_model(**create_model_args)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/pycaret/internal/pycaret_experiment/supervised_experiment.py", line 1533, in _create_model
+    model, model_fit_time, model_results, _ = self._create_model_with_cv(
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/pycaret/internal/pycaret_experiment/supervised_experiment.py", line 1126, in _create_model_with_cv
+    scores = cross_validate(
+             ^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/sklearn/utils/_param_validation.py", line 213, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/sklearn/model_selection/_validation.py", line 430, in cross_validate
+    results = parallel(
+              ^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/sklearn/utils/parallel.py", line 67, in __call__
+    return super().__call__(iterable_with_config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/joblib/parallel.py", line 1863, in __call__
+    return output if self.return_generator else list(output)
+                                                ^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/joblib/parallel.py", line 1792, in _get_sequential_output
+    res = func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/sklearn/utils/parallel.py", line 129, in __call__
+    return self.function(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/pycaret/internal/patches/sklearn.py", line 140, in fit_and_score
+    return wrapper(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/pycaret/internal/patches/sklearn.py", line 138, in wrapper
+    return _fit_and_score(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/sklearn/model_selection/_validation.py", line 895, in _fit_and_score
+    estimator.fit(X_train, y_train, **fit_params)
+  File "/home/airflow/.local/lib/python3.11/site-packages/pycaret/internal/pipeline.py", line 278, in fit
+    fitted_estimator = self._memory_fit(
+                       ^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/joblib/memory.py", line 353, in __call__
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/pycaret/internal/pipeline.py", line 69, in _fit_one
+    transformer.fit(*args)
+  File "/home/airflow/.local/lib/python3.11/site-packages/sklearn/base.py", line 1474, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/sklearn/ensemble/_forest.py", line 489, in fit
+    trees = Parallel(
+            ^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/sklearn/utils/parallel.py", line 67, in __call__
+    return super().__call__(iterable_with_config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/joblib/parallel.py", line 1952, in __call__
+    return output if self.return_generator else list(output)
+                                                ^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/joblib/parallel.py", line 1595, in _get_outputs
+    yield from self._retrieve()
+  File "/home/airflow/.local/lib/python3.11/site-packages/joblib/parallel.py", line 1707, in _retrieve
+    time.sleep(0.01)
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 2613, in signal_handler
+    raise AirflowTaskTerminated("Task received SIGTERM signal")
+airflow.exceptions.AirflowTaskTerminated: Task received SIGTERM signal
+[2026-01-13T18:50:56.611+0000] {taskinstance.py:1206} INFO - Marking task as UP_FOR_RETRY. dag_id=iris_drift_monitoring, task_id=retrain_model, run_id=manual__2026-01-13T18:44:07.410383+00:00, execution_date=20260113T184407, start_date=20260113T185049, end_date=20260113T185056
+[2026-01-13T18:50:56.668+0000] {process_utils.py:80} INFO - Process psutil.Process(pid=2051, status='terminated', exitcode=2, started='18:50:49') (2051) terminated with exit code 2
+[2026-01-13T18:50:56.669+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 143
+[2026-01-13T18:50:56.692+0000] {taskinstance.py:3503} INFO - 0 downstream tasks scheduled from follow-on schedule check

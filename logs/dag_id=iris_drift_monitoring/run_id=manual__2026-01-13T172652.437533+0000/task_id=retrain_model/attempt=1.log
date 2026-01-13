@@ -1,0 +1,127 @@
+[2026-01-13T17:27:01.460+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-01-13T17:27:01.635+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: iris_drift_monitoring.retrain_model manual__2026-01-13T17:26:52.437533+00:00 [queued]>
+[2026-01-13T17:27:01.645+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: iris_drift_monitoring.retrain_model manual__2026-01-13T17:26:52.437533+00:00 [queued]>
+[2026-01-13T17:27:01.646+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 3
+[2026-01-13T17:27:01.658+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): retrain_model> on 2026-01-13 17:26:52.437533+00:00
+[2026-01-13T17:27:01.666+0000] {standard_task_runner.py:64} INFO - Started process 347 to run task
+[2026-01-13T17:27:01.669+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'iris_drift_monitoring', 'retrain_model', 'manual__2026-01-13T17:26:52.437533+00:00', '--job-id', '30', '--raw', '--subdir', 'DAGS_FOLDER/drift_monitoring.py', '--cfg-path', '/tmp/tmp6gkjpq0y']
+[2026-01-13T17:27:01.670+0000] {standard_task_runner.py:91} INFO - Job 30: Subtask retrain_model
+[2026-01-13T17:27:01.728+0000] {task_command.py:426} INFO - Running <TaskInstance: iris_drift_monitoring.retrain_model manual__2026-01-13T17:26:52.437533+00:00 [running]> on host 8f46fed3895e
+[2026-01-13T17:27:01.799+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='iris_drift_monitoring' AIRFLOW_CTX_TASK_ID='retrain_model' AIRFLOW_CTX_EXECUTION_DATE='2026-01-13T17:26:52.437533+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-01-13T17:26:52.437533+00:00'
+[2026-01-13T17:27:01.801+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-01-13T17:27:01.825+0000] {drift_monitoring.py:77} INFO - Starting PyCaret retraining with MLflow...
+[2026-01-13T17:27:05.015+0000] {logging_mixin.py:188} WARNING - Processing:   0%|          | 0/69 [00:00<?, ?it/s]
+[2026-01-13T17:27:05.408+0000] {logging_mixin.py:188} WARNING - Processing:   7%|7         | 5/69 [00:00<00:05, 12.73it/s]
+[2026-01-13T17:27:05.578+0000] {logging_mixin.py:188} WARNING - Processing:  10%|#         | 7/69 [00:00<00:05, 12.36it/s]
+[2026-01-13T17:27:05.900+0000] {logging_mixin.py:188} WARNING - Processing:  13%|#3        | 9/69 [00:00<00:06,  9.24it/s]
+[2026-01-13T17:27:06.070+0000] {logging_mixin.py:188} WARNING - Processing:  16%|#5        | 11/69 [00:01<00:05,  9.93it/s]
+[2026-01-13T17:27:06.366+0000] {logging_mixin.py:188} WARNING - Processing:  19%|#8        | 13/69 [00:01<00:06,  8.64it/s]
+[2026-01-13T17:27:06.541+0000] {logging_mixin.py:188} WARNING - Processing:  22%|##1       | 15/69 [00:01<00:05,  9.35it/s]
+[2026-01-13T17:27:06.850+0000] {logging_mixin.py:188} WARNING - Processing:  25%|##4       | 17/69 [00:01<00:06,  8.23it/s]
+[2026-01-13T17:27:07.027+0000] {logging_mixin.py:188} WARNING - Processing:  28%|##7       | 19/69 [00:02<00:05,  8.97it/s]
+[2026-01-13T17:27:07.521+0000] {logging_mixin.py:188} WARNING - Processing:  30%|###       | 21/69 [00:02<00:07,  6.55it/s]
+[2026-01-13T17:27:07.684+0000] {logging_mixin.py:188} WARNING - Processing:  33%|###3      | 23/69 [00:02<00:06,  7.63it/s]
+[2026-01-13T17:27:08.007+0000] {logging_mixin.py:188} WARNING - Processing:  36%|###6      | 25/69 [00:02<00:06,  7.13it/s]
+[2026-01-13T17:27:08.204+0000] {logging_mixin.py:188} WARNING - Processing:  39%|###9      | 27/69 [00:03<00:05,  7.83it/s]
+[2026-01-13T17:27:10.611+0000] {logging_mixin.py:188} WARNING - Processing:  42%|####2     | 29/69 [00:05<00:18,  2.21it/s]
+[2026-01-13T17:27:10.805+0000] {logging_mixin.py:188} WARNING - Processing:  45%|####4     | 31/69 [00:05<00:13,  2.90it/s]
+[2026-01-13T17:27:11.095+0000] {logging_mixin.py:188} WARNING - Processing:  48%|####7     | 33/69 [00:06<00:10,  3.51it/s]
+[2026-01-13T17:27:11.289+0000] {logging_mixin.py:188} WARNING - Processing:  51%|#####     | 35/69 [00:06<00:07,  4.38it/s]
+[2026-01-13T17:27:12.663+0000] {logging_mixin.py:188} WARNING - Processing:  54%|#####3    | 37/69 [00:07<00:11,  2.73it/s]
+[2026-01-13T17:27:12.835+0000] {logging_mixin.py:188} WARNING - Processing:  57%|#####6    | 39/69 [00:07<00:08,  3.55it/s]
+[2026-01-13T17:27:15.143+0000] {logging_mixin.py:188} WARNING - Processing:  59%|#####9    | 41/69 [00:10<00:15,  1.84it/s]
+[2026-01-13T17:27:15.317+0000] {logging_mixin.py:188} WARNING - Processing:  62%|######2   | 43/69 [00:10<00:10,  2.46it/s]
+[2026-01-13T17:27:15.586+0000] {logging_mixin.py:188} WARNING - Processing:  65%|######5   | 45/69 [00:10<00:07,  3.08it/s]
+[2026-01-13T17:27:15.754+0000] {logging_mixin.py:188} WARNING - Processing:  68%|######8   | 47/69 [00:10<00:05,  3.96it/s]
+[2026-01-13T17:27:17.726+0000] {logging_mixin.py:188} WARNING - Processing:  71%|#######1  | 49/69 [00:12<00:09,  2.12it/s]
+[2026-01-13T17:27:17.898+0000] {logging_mixin.py:188} WARNING - Processing:  74%|#######3  | 51/69 [00:12<00:06,  2.80it/s]
+[2026-01-13T17:27:19.192+0000] {logging_mixin.py:188} WARNING - Processing:  77%|#######6  | 53/69 [00:14<00:07,  2.25it/s]
+[2026-01-13T17:27:19.380+0000] {logging_mixin.py:188} WARNING - Processing:  80%|#######9  | 55/69 [00:14<00:04,  2.95it/s]
+[2026-01-13T17:27:22.201+0000] {logging_mixin.py:188} WARNING - Processing:  83%|########2 | 57/69 [00:17<00:07,  1.51it/s]
+[2026-01-13T17:27:22.405+0000] {logging_mixin.py:188} WARNING - Processing:  86%|########5 | 59/69 [00:17<00:04,  2.03it/s]
+[2026-01-13T17:27:27.315+0000] {logging_mixin.py:188} WARNING - Processing:  88%|########8 | 61/69 [00:22<00:08,  1.08s/it]
+[2026-01-13T17:27:27.507+0000] {logging_mixin.py:188} WARNING - Processing:  91%|#########1| 63/69 [00:22<00:04,  1.27it/s]
+[2026-01-13T17:27:27.786+0000] {logging_mixin.py:188} WARNING - Processing:  94%|#########4| 65/69 [00:22<00:02,  1.69it/s]
+[2026-01-13T17:27:27.953+0000] {logging_mixin.py:188} WARNING - Processing:  97%|#########7| 67/69 [00:22<00:00,  2.28it/s]
+[2026-01-13T17:27:28.121+0000] {logging_mixin.py:188} WARNING - Processing: 100%|##########| 69/69 [00:23<00:00,  3.00it/s]
+[2026-01-13T17:27:28.122+0000] {logging_mixin.py:188} WARNING -                                                            
+[2026-01-13T17:27:28.129+0000] {logging_mixin.py:188} INFO -                                     Model  Accuracy     AUC  Recall   Prec.  \
+qda       Quadratic Discriminant Analysis    0.9833  0.0000  0.9833  0.9867   
+lr                    Logistic Regression    0.9750  0.0000  0.9750  0.9800   
+knn                K Neighbors Classifier    0.9750  0.9865  0.9750  0.9800   
+lda          Linear Discriminant Analysis    0.9750  0.0000  0.9750  0.9800   
+et                 Extra Trees Classifier    0.9750  0.9979  0.9750  0.9800   
+gbc          Gradient Boosting Classifier    0.9667  0.0000  0.9667  0.9700   
+xgboost         Extreme Gradient Boosting    0.9667  0.9979  0.9667  0.9700   
+lightgbm  Light Gradient Boosting Machine    0.9667  0.9969  0.9667  0.9700   
+catboost              CatBoost Classifier    0.9667  0.9979  0.9667  0.9733   
+rf               Random Forest Classifier    0.9583  0.9979  0.9583  0.9633   
+dt               Decision Tree Classifier    0.9500  0.9625  0.9500  0.9567   
+ada                  Ada Boost Classifier    0.9500  0.0000  0.9500  0.9589   
+nb                            Naive Bayes    0.9417  0.9938  0.9417  0.9467   
+ridge                    Ridge Classifier    0.8417  0.0000  0.8417  0.8572   
+svm                   SVM - Linear Kernel    0.8000  0.0000  0.8000  0.7529   
+dummy                    Dummy Classifier    0.3333  0.5000  0.3333  0.1111   
+
+              F1   Kappa     MCC  TT (Sec)  
+qda       0.9831  0.9750  0.9769     0.029  
+lr        0.9746  0.9625  0.9653     0.039  
+knn       0.9746  0.9625  0.9653     0.032  
+lda       0.9746  0.9625  0.9653     0.027  
+et        0.9746  0.9625  0.9653     0.197  
+gbc       0.9664  0.9500  0.9519     0.231  
+xgboost   0.9664  0.9500  0.9519     0.129  
+lightgbm  0.9664  0.9500  0.9519     0.282  
+catboost  0.9661  0.9500  0.9537     0.491  
+rf        0.9579  0.9375  0.9403     0.240  
+dt        0.9495  0.9250  0.9287     0.031  
+ada       0.9486  0.9250  0.9302     0.137  
+nb        0.9413  0.9125  0.9153     0.029  
+ridge     0.8373  0.7625  0.7733     0.032  
+svm       0.7495  0.7000  0.7547     0.049  
+dummy     0.1667  0.0000  0.0000     0.028  
+[2026-01-13T17:27:28.495+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-01-13T17:27:28.496+0000] {taskinstance.py:2905} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.11/site-packages/pandas/core/indexes/base.py", line 3791, in get_loc
+    return self._engine.get_loc(casted_key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "index.pyx", line 152, in pandas._libs.index.IndexEngine.get_loc
+  File "index.pyx", line 181, in pandas._libs.index.IndexEngine.get_loc
+  File "pandas/_libs/hashtable_class_helper.pxi", line 7080, in pandas._libs.hashtable.PyObjectHashTable.get_item
+  File "pandas/_libs/hashtable_class_helper.pxi", line 7088, in pandas._libs.hashtable.PyObjectHashTable.get_item
+KeyError: 'Precision'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 401, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/python.py", line 235, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/python.py", line 252, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/dags/drift_monitoring.py", line 96, in retrain_and_log_mlflow
+    precision = float(metrics_df['Precision'].iloc[0])
+                      ~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/pandas/core/frame.py", line 3893, in __getitem__
+    indexer = self.columns.get_loc(key)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/pandas/core/indexes/base.py", line 3798, in get_loc
+    raise KeyError(key) from err
+KeyError: 'Precision'
+[2026-01-13T17:27:28.509+0000] {taskinstance.py:1206} INFO - Marking task as UP_FOR_RETRY. dag_id=iris_drift_monitoring, task_id=retrain_model, run_id=manual__2026-01-13T17:26:52.437533+00:00, execution_date=20260113T172652, start_date=20260113T172701, end_date=20260113T172728
+[2026-01-13T17:27:28.523+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 30 for task retrain_model ('Precision'; 347)
+[2026-01-13T17:27:28.524+0000] {logging_mixin.py:188} WARNING - 
+[2026-01-13T17:27:28.594+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 1
+[2026-01-13T17:27:28.613+0000] {taskinstance.py:3503} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-01-13T17:27:28.617+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

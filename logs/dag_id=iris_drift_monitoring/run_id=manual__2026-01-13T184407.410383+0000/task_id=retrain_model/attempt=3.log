@@ -1,0 +1,147 @@
+[2026-01-13T18:55:59.484+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-01-13T18:55:59.624+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: iris_drift_monitoring.retrain_model manual__2026-01-13T18:44:07.410383+00:00 [queued]>
+[2026-01-13T18:55:59.632+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: iris_drift_monitoring.retrain_model manual__2026-01-13T18:44:07.410383+00:00 [queued]>
+[2026-01-13T18:55:59.633+0000] {taskinstance.py:2306} INFO - Starting attempt 3 of 3
+[2026-01-13T18:55:59.641+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): retrain_model> on 2026-01-13 18:44:07.410383+00:00
+[2026-01-13T18:55:59.648+0000] {standard_task_runner.py:64} INFO - Started process 1046 to run task
+[2026-01-13T18:55:59.651+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'iris_drift_monitoring', 'retrain_model', 'manual__2026-01-13T18:44:07.410383+00:00', '--job-id', '14', '--raw', '--subdir', 'DAGS_FOLDER/drift_monitoring.py', '--cfg-path', '/tmp/tmpy4gsakdg']
+[2026-01-13T18:55:59.652+0000] {standard_task_runner.py:91} INFO - Job 14: Subtask retrain_model
+[2026-01-13T18:55:59.698+0000] {task_command.py:426} INFO - Running <TaskInstance: iris_drift_monitoring.retrain_model manual__2026-01-13T18:44:07.410383+00:00 [running]> on host 3ebf9e64f718
+[2026-01-13T18:55:59.750+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='iris_drift_monitoring' AIRFLOW_CTX_TASK_ID='retrain_model' AIRFLOW_CTX_EXECUTION_DATE='2026-01-13T18:44:07.410383+00:00' AIRFLOW_CTX_TRY_NUMBER='3' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-01-13T18:44:07.410383+00:00'
+[2026-01-13T18:55:59.752+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-01-13T18:55:59.804+0000] {logging_mixin.py:188} WARNING - 2026/01/13 18:55:59 WARNING mlflow.utils.git_utils: Failed to import Git (the Git executable is probably not on your PATH), so Git SHA is not available. Error: Failed to initialize: Bad git executable.
+The git executable must be specified in one of the following ways:
+    - be included in your $PATH
+    - be set via $GIT_PYTHON_GIT_EXECUTABLE
+    - explicitly set via git.refresh(<full-path-to-git-executable>)
+
+All git commands will error until this is rectified.
+
+This initial message can be silenced or aggravated in the future by setting the
+$GIT_PYTHON_REFRESH environment variable. Use one of the following values:
+    - quiet|q|silence|s|silent|none|n|0: for no message or exception
+    - warn|w|warning|log|l|1: for a warning message (logging level CRITICAL, displayed by default)
+    - error|e|exception|raise|r|2: for a raised exception
+
+Example:
+    export GIT_PYTHON_REFRESH=quiet
+[2026-01-13T18:55:59.829+0000] {drift_monitoring.py:78} INFO - Starting PyCaret retraining with MLflow...
+[2026-01-13T18:56:02.590+0000] {logging_mixin.py:188} WARNING - Processing:   0%|          | 0/69 [00:00<?, ?it/s]
+[2026-01-13T18:56:02.948+0000] {logging_mixin.py:188} WARNING - Processing:   7%|7         | 5/69 [00:00<00:04, 13.99it/s]
+[2026-01-13T18:56:03.114+0000] {logging_mixin.py:188} WARNING - Processing:  10%|#         | 7/69 [00:00<00:04, 13.22it/s]
+[2026-01-13T18:56:03.419+0000] {logging_mixin.py:188} WARNING - Processing:  13%|#3        | 9/69 [00:00<00:06,  9.81it/s]
+[2026-01-13T18:56:03.577+0000] {logging_mixin.py:188} WARNING - Processing:  16%|#5        | 11/69 [00:00<00:05, 10.60it/s]
+[2026-01-13T18:56:03.858+0000] {logging_mixin.py:188} WARNING - Processing:  19%|#8        | 13/69 [00:01<00:06,  9.16it/s]
+[2026-01-13T18:56:04.019+0000] {logging_mixin.py:188} WARNING - Processing:  22%|##1       | 15/69 [00:01<00:05,  9.99it/s]
+[2026-01-13T18:56:04.290+0000] {logging_mixin.py:188} WARNING - Processing:  25%|##4       | 17/69 [00:01<00:05,  9.01it/s]
+[2026-01-13T18:56:04.454+0000] {logging_mixin.py:188} WARNING - Processing:  28%|##7       | 19/69 [00:01<00:05,  9.79it/s]
+[2026-01-13T18:56:04.892+0000] {logging_mixin.py:188} WARNING - Processing:  30%|###       | 21/69 [00:02<00:06,  7.26it/s]
+[2026-01-13T18:56:05.051+0000] {logging_mixin.py:188} WARNING - Processing:  33%|###3      | 23/69 [00:02<00:05,  8.33it/s]
+[2026-01-13T18:56:05.306+0000] {logging_mixin.py:188} WARNING - Processing:  36%|###6      | 25/69 [00:02<00:05,  8.17it/s]
+[2026-01-13T18:56:05.471+0000] {logging_mixin.py:188} WARNING - Processing:  39%|###9      | 27/69 [00:02<00:04,  9.07it/s]
+[2026-01-13T18:56:07.632+0000] {logging_mixin.py:188} WARNING - Processing:  42%|####2     | 29/69 [00:05<00:16,  2.49it/s]
+[2026-01-13T18:56:07.793+0000] {logging_mixin.py:188} WARNING - Processing:  45%|####4     | 31/69 [00:05<00:11,  3.27it/s]
+[2026-01-13T18:56:08.047+0000] {logging_mixin.py:188} WARNING - Processing:  48%|####7     | 33/69 [00:05<00:09,  3.97it/s]
+[2026-01-13T18:56:08.205+0000] {logging_mixin.py:188} WARNING - Processing:  51%|#####     | 35/69 [00:05<00:06,  5.00it/s]
+[2026-01-13T18:56:09.485+0000] {logging_mixin.py:188} WARNING - Processing:  54%|#####3    | 37/69 [00:06<00:10,  3.01it/s]
+[2026-01-13T18:56:09.647+0000] {logging_mixin.py:188} WARNING - Processing:  57%|#####6    | 39/69 [00:07<00:07,  3.89it/s]
+[2026-01-13T18:56:11.680+0000] {logging_mixin.py:188} WARNING - Processing:  59%|#####9    | 41/69 [00:09<00:13,  2.06it/s]
+[2026-01-13T18:56:11.845+0000] {logging_mixin.py:188} WARNING - Processing:  62%|######2   | 43/69 [00:09<00:09,  2.75it/s]
+[2026-01-13T18:56:12.096+0000] {logging_mixin.py:188} WARNING - Processing:  65%|######5   | 45/69 [00:09<00:07,  3.42it/s]
+[2026-01-13T18:56:12.255+0000] {logging_mixin.py:188} WARNING - Processing:  68%|######8   | 47/69 [00:09<00:05,  4.37it/s]
+[2026-01-13T18:56:14.078+0000] {logging_mixin.py:188} WARNING - Processing:  71%|#######1  | 49/69 [00:11<00:08,  2.31it/s]
+[2026-01-13T18:56:14.236+0000] {logging_mixin.py:188} WARNING - Processing:  74%|#######3  | 51/69 [00:11<00:05,  3.06it/s]
+[2026-01-13T18:56:15.252+0000] {logging_mixin.py:188} WARNING - Processing:  77%|#######6  | 53/69 [00:12<00:06,  2.62it/s]
+[2026-01-13T18:56:15.410+0000] {logging_mixin.py:188} WARNING - Processing:  80%|#######9  | 55/69 [00:12<00:04,  3.44it/s]
+[2026-01-13T18:56:16.440+0000] {logging_mixin.py:188} WARNING - Processing:  83%|########2 | 57/69 [00:13<00:04,  2.79it/s]
+[2026-01-13T18:56:16.616+0000] {logging_mixin.py:188} WARNING - Processing:  86%|########5 | 59/69 [00:14<00:02,  3.61it/s]
+[2026-01-13T18:56:21.085+0000] {logging_mixin.py:188} WARNING - Processing:  88%|########8 | 61/69 [00:18<00:06,  1.16it/s]
+[2026-01-13T18:56:21.256+0000] {logging_mixin.py:188} WARNING - Processing:  91%|#########1| 63/69 [00:18<00:03,  1.59it/s]
+[2026-01-13T18:56:21.519+0000] {logging_mixin.py:188} WARNING - Processing:  94%|#########4| 65/69 [00:18<00:01,  2.08it/s]
+[2026-01-13T18:56:21.683+0000] {logging_mixin.py:188} WARNING - Processing:  97%|#########7| 67/69 [00:19<00:00,  2.77it/s]
+[2026-01-13T18:56:21.845+0000] {logging_mixin.py:188} WARNING - Processing: 100%|##########| 69/69 [00:19<00:00,  3.61it/s]
+[2026-01-13T18:56:21.845+0000] {logging_mixin.py:188} WARNING -                                                            
+[2026-01-13T18:56:21.852+0000] {logging_mixin.py:188} INFO -                                     Model  Accuracy     AUC  Recall   Prec.  \
+qda       Quadratic Discriminant Analysis    0.9833  0.0000  0.9833  0.9867   
+lr                    Logistic Regression    0.9750  0.0000  0.9750  0.9800   
+knn                K Neighbors Classifier    0.9750  0.9865  0.9750  0.9800   
+lda          Linear Discriminant Analysis    0.9750  0.0000  0.9750  0.9800   
+et                 Extra Trees Classifier    0.9750  0.9979  0.9750  0.9800   
+gbc          Gradient Boosting Classifier    0.9667  0.0000  0.9667  0.9700   
+xgboost         Extreme Gradient Boosting    0.9667  0.9979  0.9667  0.9700   
+lightgbm  Light Gradient Boosting Machine    0.9667  0.9969  0.9667  0.9700   
+catboost              CatBoost Classifier    0.9667  0.9979  0.9667  0.9733   
+rf               Random Forest Classifier    0.9583  0.9979  0.9583  0.9633   
+dt               Decision Tree Classifier    0.9500  0.9625  0.9500  0.9567   
+ada                  Ada Boost Classifier    0.9500  0.0000  0.9500  0.9589   
+nb                            Naive Bayes    0.9417  0.9938  0.9417  0.9467   
+ridge                    Ridge Classifier    0.8417  0.0000  0.8417  0.8572   
+svm                   SVM - Linear Kernel    0.8000  0.0000  0.8000  0.7529   
+dummy                    Dummy Classifier    0.3333  0.5000  0.3333  0.1111   
+
+              F1   Kappa     MCC  TT (Sec)  
+qda       0.9831  0.9750  0.9769     0.025  
+lr        0.9746  0.9625  0.9653     0.035  
+knn       0.9746  0.9625  0.9653     0.030  
+lda       0.9746  0.9625  0.9653     0.025  
+et        0.9746  0.9625  0.9653     0.182  
+gbc       0.9664  0.9500  0.9519     0.203  
+xgboost   0.9664  0.9500  0.9519     0.101  
+lightgbm  0.9664  0.9500  0.9519     0.103  
+catboost  0.9661  0.9500  0.9537     0.447  
+rf        0.9579  0.9375  0.9403     0.216  
+dt        0.9495  0.9250  0.9287     0.027  
+ada       0.9486  0.9250  0.9302     0.128  
+nb        0.9413  0.9125  0.9153     0.028  
+ridge     0.8373  0.7625  0.7733     0.025  
+svm       0.7495  0.7000  0.7547     0.044  
+dummy     0.1667  0.0000  0.0000     0.026  
+[2026-01-13T18:56:26.263+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-01-13T18:56:26.263+0000] {taskinstance.py:2905} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 401, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/python.py", line 235, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/python.py", line 252, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/dags/drift_monitoring.py", line 99, in retrain_and_log_mlflow
+    mlflow.sklearn.log_model(final_model, "iris_model")
+  File "/home/airflow/.local/lib/python3.11/site-packages/mlflow/sklearn/__init__.py", line 412, in log_model
+    return Model.log(
+           ^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/mlflow/models/model.py", line 696, in log
+    mlflow.tracking.fluent.log_artifacts(local_path, mlflow_model.artifact_path, run_id)
+  File "/home/airflow/.local/lib/python3.11/site-packages/mlflow/tracking/fluent.py", line 1106, in log_artifacts
+    MlflowClient().log_artifacts(run_id, local_dir, artifact_path)
+  File "/home/airflow/.local/lib/python3.11/site-packages/mlflow/tracking/client.py", line 1926, in log_artifacts
+    self._tracking_client.log_artifacts(run_id, local_dir, artifact_path)
+  File "/home/airflow/.local/lib/python3.11/site-packages/mlflow/tracking/_tracking_service/client.py", line 846, in log_artifacts
+    self._get_artifact_repo(run_id).log_artifacts(local_dir, artifact_path)
+  File "/home/airflow/.local/lib/python3.11/site-packages/mlflow/store/artifact/local_artifact_repo.py", line 66, in log_artifacts
+    mkdir(artifact_dir)
+  File "/home/airflow/.local/lib/python3.11/site-packages/mlflow/utils/file_utils.py", line 211, in mkdir
+    raise e
+  File "/home/airflow/.local/lib/python3.11/site-packages/mlflow/utils/file_utils.py", line 208, in mkdir
+    os.makedirs(target, exist_ok=True)
+  File "<frozen os>", line 215, in makedirs
+  File "<frozen os>", line 215, in makedirs
+  File "<frozen os>", line 215, in makedirs
+  [Previous line repeated 2 more times]
+  File "<frozen os>", line 225, in makedirs
+PermissionError: [Errno 13] Permission denied: '/mlflow'
+[2026-01-13T18:56:26.274+0000] {taskinstance.py:1206} INFO - Marking task as FAILED. dag_id=iris_drift_monitoring, task_id=retrain_model, run_id=manual__2026-01-13T18:44:07.410383+00:00, execution_date=20260113T184407, start_date=20260113T185559, end_date=20260113T185626
+[2026-01-13T18:56:26.283+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 14 for task retrain_model ([Errno 13] Permission denied: '/mlflow'; 1046)
+[2026-01-13T18:56:26.284+0000] {logging_mixin.py:188} WARNING - 
+[2026-01-13T18:56:26.352+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 1
+[2026-01-13T18:56:26.366+0000] {taskinstance.py:3503} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-01-13T18:56:26.370+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

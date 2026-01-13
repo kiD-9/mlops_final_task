@@ -106,3 +106,332 @@ dummy     0.1667  0.0000  0.0000     0.025
 [2026-01-13T15:32:46.110+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 0
 [2026-01-13T15:32:46.119+0000] {taskinstance.py:3503} INFO - 0 downstream tasks scheduled from follow-on schedule check
 [2026-01-13T15:32:46.122+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
+[2026-01-13T18:44:17.807+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-01-13T18:44:17.959+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: iris_drift_monitoring.retrain_model scheduled__2026-01-12T00:00:00+00:00 [queued]>
+[2026-01-13T18:44:17.966+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: iris_drift_monitoring.retrain_model scheduled__2026-01-12T00:00:00+00:00 [queued]>
+[2026-01-13T18:44:17.967+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 3
+[2026-01-13T18:44:17.978+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): retrain_model> on 2026-01-12 00:00:00+00:00
+[2026-01-13T18:44:17.985+0000] {standard_task_runner.py:64} INFO - Started process 297 to run task
+[2026-01-13T18:44:17.988+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'iris_drift_monitoring', 'retrain_model', 'scheduled__2026-01-12T00:00:00+00:00', '--job-id', '7', '--raw', '--subdir', 'DAGS_FOLDER/drift_monitoring.py', '--cfg-path', '/tmp/tmpenuiepfr']
+[2026-01-13T18:44:17.989+0000] {standard_task_runner.py:91} INFO - Job 7: Subtask retrain_model
+[2026-01-13T18:44:18.039+0000] {task_command.py:426} INFO - Running <TaskInstance: iris_drift_monitoring.retrain_model scheduled__2026-01-12T00:00:00+00:00 [running]> on host b24b1326b80f
+[2026-01-13T18:44:18.100+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='iris_drift_monitoring' AIRFLOW_CTX_TASK_ID='retrain_model' AIRFLOW_CTX_EXECUTION_DATE='2026-01-12T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-01-12T00:00:00+00:00'
+[2026-01-13T18:44:18.102+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-01-13T18:44:18.122+0000] {drift_monitoring.py:77} INFO - Starting PyCaret retraining with MLflow...
+[2026-01-13T18:44:28.313+0000] {local_task_job_runner.py:313} WARNING - State of this instance has been externally set to None. Terminating instance.
+[2026-01-13T18:44:28.350+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
+[2026-01-13T18:44:28.436+0000] {process_utils.py:132} INFO - Sending 15 to group 297. PIDs of all processes in the group: [297]
+[2026-01-13T18:44:28.449+0000] {process_utils.py:87} INFO - Sending the signal 15 to group 297
+[2026-01-13T18:44:30.495+0000] {taskinstance.py:2611} ERROR - Received SIGTERM. Terminating subprocesses.
+[2026-01-13T18:44:30.496+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-01-13T18:44:30.504+0000] {taskinstance.py:2905} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.11/site-packages/llvmlite/binding/ffi.py", line 141, in __getattr__
+    return self._fntab[name]
+           ~~~~~~~~~~~^^^^^^
+KeyError: 'LLVMPY_AddSymbol'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 401, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/python.py", line 235, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/python.py", line 252, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/dags/drift_monitoring.py", line 79, in retrain_and_log_mlflow
+    s = setup(
+        ^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/pycaret/classification/functional.py", line 595, in setup
+    return exp.setup(
+           ^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/pycaret/classification/oop.py", line 715, in setup
+    self._initialize_setup(
+  File "/home/airflow/.local/lib/python3.11/site-packages/pycaret/internal/pycaret_experiment/tabular_experiment.py", line 328, in _initialize_setup
+    self._check_environment()
+  File "/home/airflow/.local/lib/python3.11/site-packages/pycaret/internal/pycaret_experiment/pycaret_experiment.py", line 121, in _check_environment
+    self.logger.info(show_versions(logger=self.logger))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/pycaret/utils/_show_versions.py", line 171, in show_versions
+    optional_deps_info = _get_deps_info(logger=logger, optional=True)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/pycaret/utils/_show_versions.py", line 130, in _get_deps_info
+    ver = get_module_version(modname)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/pycaret/utils/_dependencies.py", line 81, in get_module_version
+    version = _get_module_version(modname)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/pycaret/utils/_dependencies.py", line 75, in _get_module_version
+    installed_modules[modname] = _try_import_and_get_module_version(modname)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/pycaret/utils/_dependencies.py", line 28, in _try_import_and_get_module_version
+    mod = import_module(modname)
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1147, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/home/airflow/.local/lib/python3.11/site-packages/explainerdashboard/__init__.py", line 3, in <module>
+    from .explainers import ClassifierExplainer, RegressionExplainer  # noqa
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/explainerdashboard/explainers.py", line 27, in <module>
+    import shap
+  File "/home/airflow/.local/lib/python3.11/site-packages/shap/__init__.py", line 1, in <module>
+    from ._explanation import Cohorts, Explanation
+  File "/home/airflow/.local/lib/python3.11/site-packages/shap/_explanation.py", line 13, in <module>
+    from .utils._exceptions import DimensionError
+  File "/home/airflow/.local/lib/python3.11/site-packages/shap/utils/__init__.py", line 1, in <module>
+    from ._clustering import (
+  File "/home/airflow/.local/lib/python3.11/site-packages/shap/utils/_clustering.py", line 8, in <module>
+    from numba import njit
+  File "/home/airflow/.local/lib/python3.11/site-packages/numba/__init__.py", line 73, in <module>
+    from numba.core import config
+  File "/home/airflow/.local/lib/python3.11/site-packages/numba/core/config.py", line 17, in <module>
+    import llvmlite.binding as ll
+  File "/home/airflow/.local/lib/python3.11/site-packages/llvmlite/binding/__init__.py", line 4, in <module>
+    from .dylib import *
+  File "/home/airflow/.local/lib/python3.11/site-packages/llvmlite/binding/dylib.py", line 36, in <module>
+    ffi.lib.LLVMPY_AddSymbol.argtypes = [
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/llvmlite/binding/ffi.py", line 144, in __getattr__
+    cfn = getattr(self._lib, name)
+                  ^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/llvmlite/binding/ffi.py", line 136, in _lib
+    self._load_lib()
+  File "/home/airflow/.local/lib/python3.11/site-packages/llvmlite/binding/ffi.py", line 122, in _load_lib
+    self._lib_handle = ctypes.CDLL(str(lib_path))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/ctypes/__init__.py", line 376, in __init__
+    self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 2613, in signal_handler
+    raise AirflowTaskTerminated("Task received SIGTERM signal")
+airflow.exceptions.AirflowTaskTerminated: Task received SIGTERM signal
+[2026-01-13T18:44:31.006+0000] {taskinstance.py:1206} INFO - Marking task as UP_FOR_RETRY. dag_id=iris_drift_monitoring, task_id=retrain_model, run_id=scheduled__2026-01-12T00:00:00+00:00, execution_date=20260112T000000, start_date=20260113T184417, end_date=20260113T184431
+[2026-01-13T18:44:31.060+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 7 for task retrain_model ((psycopg2.errors.ForeignKeyViolation) insert or update on table "task_fail" violates foreign key constraint "task_fail_ti_fkey"
+DETAIL:  Key (dag_id, task_id, run_id, map_index)=(iris_drift_monitoring, retrain_model, scheduled__2026-01-12T00:00:00+00:00, -1) is not present in table "task_instance".
+
+[SQL: INSERT INTO task_fail (task_id, dag_id, run_id, map_index, start_date, end_date, duration) VALUES (%(task_id)s, %(dag_id)s, %(run_id)s, %(map_index)s, %(start_date)s, %(end_date)s, %(duration)s) RETURNING task_fail.id]
+[parameters: {'task_id': 'retrain_model', 'dag_id': 'iris_drift_monitoring', 'run_id': 'scheduled__2026-01-12T00:00:00+00:00', 'map_index': -1, 'start_date': datetime.datetime(2026, 1, 13, 18, 44, 17, 960001, tzinfo=Timezone('UTC')), 'end_date': datetime.datetime(2026, 1, 13, 18, 44, 31, 5974, tzinfo=Timezone('UTC')), 'duration': 13}]
+(Background on this error at: https://sqlalche.me/e/14/gkpj); 297)
+[2026-01-13T18:44:31.096+0000] {process_utils.py:80} INFO - Process psutil.Process(pid=297, status='terminated', exitcode=1, started='18:44:17') (297) terminated with exit code 1
+[2026-01-13T18:44:48.834+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-01-13T18:44:49.062+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: iris_drift_monitoring.retrain_model scheduled__2026-01-12T00:00:00+00:00 [queued]>
+[2026-01-13T18:44:49.081+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: iris_drift_monitoring.retrain_model scheduled__2026-01-12T00:00:00+00:00 [queued]>
+[2026-01-13T18:44:49.081+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 3
+[2026-01-13T18:44:49.103+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): retrain_model> on 2026-01-12 00:00:00+00:00
+[2026-01-13T18:44:49.124+0000] {standard_task_runner.py:64} INFO - Started process 896 to run task
+[2026-01-13T18:44:49.133+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'iris_drift_monitoring', 'retrain_model', 'scheduled__2026-01-12T00:00:00+00:00', '--job-id', '10', '--raw', '--subdir', 'DAGS_FOLDER/drift_monitoring.py', '--cfg-path', '/tmp/tmpbczaywso']
+[2026-01-13T18:44:49.141+0000] {standard_task_runner.py:91} INFO - Job 10: Subtask retrain_model
+[2026-01-13T18:44:49.250+0000] {task_command.py:426} INFO - Running <TaskInstance: iris_drift_monitoring.retrain_model scheduled__2026-01-12T00:00:00+00:00 [running]> on host b24b1326b80f
+[2026-01-13T18:44:49.377+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='iris_drift_monitoring' AIRFLOW_CTX_TASK_ID='retrain_model' AIRFLOW_CTX_EXECUTION_DATE='2026-01-12T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-01-12T00:00:00+00:00'
+[2026-01-13T18:44:49.385+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-01-13T18:44:49.421+0000] {drift_monitoring.py:77} INFO - Starting PyCaret retraining with MLflow...
+[2026-01-13T18:45:17.667+0000] {logging_mixin.py:188} WARNING - Processing:   0%|          | 0/69 [00:00<?, ?it/s]
+[2026-01-13T18:45:18.990+0000] {logging_mixin.py:188} WARNING - Processing:   7%|7         | 5/69 [00:01<00:16,  3.92it/s]
+[2026-01-13T18:45:19.508+0000] {logging_mixin.py:188} WARNING - Processing:  10%|#         | 7/69 [00:01<00:15,  3.90it/s]
+[2026-01-13T18:45:19.932+0000] {logging_mixin.py:188} WARNING - Processing:  13%|#3        | 9/69 [00:02<00:14,  4.14it/s]
+[2026-01-13T18:45:20.198+0000] {logging_mixin.py:188} WARNING - Processing:  16%|#5        | 11/69 [00:02<00:11,  4.86it/s]
+[2026-01-13T18:45:20.620+0000] {logging_mixin.py:188} WARNING - Processing:  19%|#8        | 13/69 [00:02<00:11,  4.82it/s]
+[2026-01-13T18:45:20.879+0000] {logging_mixin.py:188} WARNING - Processing:  22%|##1       | 15/69 [00:03<00:09,  5.46it/s]
+[2026-01-13T18:45:21.354+0000] {logging_mixin.py:188} WARNING - Processing:  25%|##4       | 17/69 [00:03<00:10,  5.00it/s]
+[2026-01-13T18:45:21.708+0000] {logging_mixin.py:188} WARNING - Processing:  28%|##7       | 19/69 [00:03<00:09,  5.19it/s]
+[2026-01-13T18:45:23.316+0000] {logging_mixin.py:188} WARNING - Processing:  30%|###       | 21/69 [00:05<00:18,  2.64it/s]
+[2026-01-13T18:45:23.584+0000] {logging_mixin.py:188} WARNING - Processing:  33%|###3      | 23/69 [00:05<00:14,  3.28it/s]
+[2026-01-13T18:45:24.040+0000] {logging_mixin.py:188} WARNING - Processing:  36%|###6      | 25/69 [00:06<00:12,  3.55it/s]
+[2026-01-13T18:45:24.249+0000] {logging_mixin.py:188} WARNING - Processing:  39%|###9      | 27/69 [00:06<00:09,  4.38it/s]
+[2026-01-13T18:45:28.800+0000] {logging_mixin.py:188} WARNING - Processing:  42%|####2     | 29/69 [00:11<00:33,  1.18it/s]
+[2026-01-13T18:45:28.986+0000] {logging_mixin.py:188} WARNING - Processing:  45%|####4     | 31/69 [00:11<00:23,  1.62it/s]
+[2026-01-13T18:45:29.324+0000] {logging_mixin.py:188} WARNING - Processing:  48%|####7     | 33/69 [00:11<00:17,  2.07it/s]
+[2026-01-13T18:45:29.520+0000] {logging_mixin.py:188} WARNING - Processing:  51%|#####     | 35/69 [00:11<00:12,  2.72it/s]
+[2026-01-13T18:45:31.253+0000] {logging_mixin.py:188} WARNING - Processing:  54%|#####3    | 37/69 [00:13<00:16,  1.93it/s]
+[2026-01-13T18:45:31.465+0000] {logging_mixin.py:188} WARNING - Processing:  57%|#####6    | 39/69 [00:13<00:11,  2.54it/s]
+[2026-01-13T18:45:34.257+0000] {logging_mixin.py:188} WARNING - Processing:  59%|#####9    | 41/69 [00:16<00:19,  1.44it/s]
+[2026-01-13T18:45:34.454+0000] {logging_mixin.py:188} WARNING - Processing:  62%|######2   | 43/69 [00:16<00:13,  1.94it/s]
+[2026-01-13T18:45:34.754+0000] {logging_mixin.py:188} WARNING - Processing:  65%|######5   | 45/69 [00:17<00:09,  2.46it/s]
+[2026-01-13T18:45:34.948+0000] {logging_mixin.py:188} WARNING - Processing:  68%|######8   | 47/69 [00:17<00:06,  3.19it/s]
+[2026-01-13T18:45:36.986+0000] {logging_mixin.py:188} WARNING - Processing:  71%|#######1  | 49/69 [00:19<00:10,  1.90it/s]
+[2026-01-13T18:45:37.200+0000] {logging_mixin.py:188} WARNING - Processing:  74%|#######3  | 51/69 [00:19<00:07,  2.50it/s]
+[2026-01-13T18:45:40.479+0000] {logging_mixin.py:188} WARNING - Processing:  77%|#######6  | 53/69 [00:22<00:12,  1.30it/s]
+[2026-01-13T18:45:40.665+0000] {logging_mixin.py:188} WARNING - Processing:  80%|#######9  | 55/69 [00:22<00:07,  1.76it/s]
+[2026-01-13T18:45:48.186+0000] {logging_mixin.py:188} WARNING - Processing:  83%|########2 | 57/69 [00:30<00:18,  1.53s/it]
+[2026-01-13T18:45:48.370+0000] {logging_mixin.py:188} WARNING - Processing:  86%|########5 | 59/69 [00:30<00:10,  1.10s/it]
+[2026-01-13T18:45:54.252+0000] {logging_mixin.py:188} WARNING - Processing:  88%|########8 | 61/69 [00:36<00:13,  1.65s/it]
+[2026-01-13T18:45:54.440+0000] {logging_mixin.py:188} WARNING - Processing:  91%|#########1| 63/69 [00:36<00:07,  1.18s/it]
+[2026-01-13T18:45:54.735+0000] {logging_mixin.py:188} WARNING - Processing:  94%|#########4| 65/69 [00:37<00:03,  1.15it/s]
+[2026-01-13T18:45:54.918+0000] {logging_mixin.py:188} WARNING - Processing:  97%|#########7| 67/69 [00:37<00:01,  1.57it/s]
+[2026-01-13T18:45:55.098+0000] {logging_mixin.py:188} WARNING - Processing: 100%|##########| 69/69 [00:37<00:00,  2.11it/s]
+[2026-01-13T18:45:55.099+0000] {logging_mixin.py:188} WARNING -                                                            
+[2026-01-13T18:45:55.106+0000] {logging_mixin.py:188} INFO -                                     Model  Accuracy     AUC  Recall   Prec.  \
+qda       Quadratic Discriminant Analysis    0.9833  0.0000  0.9833  0.9867   
+lr                    Logistic Regression    0.9750  0.0000  0.9750  0.9800   
+knn                K Neighbors Classifier    0.9750  0.9865  0.9750  0.9800   
+lda          Linear Discriminant Analysis    0.9750  0.0000  0.9750  0.9800   
+et                 Extra Trees Classifier    0.9750  0.9979  0.9750  0.9800   
+gbc          Gradient Boosting Classifier    0.9667  0.0000  0.9667  0.9700   
+xgboost         Extreme Gradient Boosting    0.9667  0.9979  0.9667  0.9700   
+lightgbm  Light Gradient Boosting Machine    0.9667  0.9969  0.9667  0.9700   
+catboost              CatBoost Classifier    0.9667  0.9979  0.9667  0.9733   
+rf               Random Forest Classifier    0.9583  0.9979  0.9583  0.9633   
+dt               Decision Tree Classifier    0.9500  0.9625  0.9500  0.9567   
+ada                  Ada Boost Classifier    0.9500  0.0000  0.9500  0.9589   
+nb                            Naive Bayes    0.9417  0.9938  0.9417  0.9467   
+ridge                    Ridge Classifier    0.8417  0.0000  0.8417  0.8572   
+svm                   SVM - Linear Kernel    0.8000  0.0000  0.8000  0.7529   
+dummy                    Dummy Classifier    0.3333  0.5000  0.3333  0.1111   
+
+              F1   Kappa     MCC  TT (Sec)  
+qda       0.9831  0.9750  0.9769     0.034  
+lr        0.9746  0.9625  0.9653     0.124  
+knn       0.9746  0.9625  0.9653     0.041  
+lda       0.9746  0.9625  0.9653     0.030  
+et        0.9746  0.9625  0.9653     0.204  
+gbc       0.9664  0.9500  0.9519     0.279  
+xgboost   0.9664  0.9500  0.9519     0.328  
+lightgbm  0.9664  0.9500  0.9519     0.752  
+catboost  0.9661  0.9500  0.9537     0.588  
+rf        0.9579  0.9375  0.9403     0.455  
+dt        0.9495  0.9250  0.9287     0.047  
+ada       0.9486  0.9250  0.9302     0.173  
+nb        0.9413  0.9125  0.9153     0.042  
+ridge     0.8373  0.7625  0.7733     0.045  
+svm       0.7495  0.7000  0.7547     0.161  
+dummy     0.1667  0.0000  0.0000     0.029  
+[2026-01-13T18:45:55.503+0000] {logging_mixin.py:188} WARNING - 2026/01/13 18:45:55 WARNING mlflow.utils.git_utils: Failed to import Git (the Git executable is probably not on your PATH), so Git SHA is not available. Error: Failed to initialize: Bad git executable.
+The git executable must be specified in one of the following ways:
+    - be included in your $PATH
+    - be set via $GIT_PYTHON_GIT_EXECUTABLE
+    - explicitly set via git.refresh(<full-path-to-git-executable>)
+
+All git commands will error until this is rectified.
+
+This initial message can be silenced or aggravated in the future by setting the
+$GIT_PYTHON_REFRESH environment variable. Use one of the following values:
+    - quiet|q|silence|s|silent|none|n|0: for no message or exception
+    - warn|w|warning|log|l|1: for a warning message (logging level CRITICAL, displayed by default)
+    - error|e|exception|raise|r|2: for a raised exception
+
+Example:
+    export GIT_PYTHON_REFRESH=quiet
+[2026-01-13T18:46:00.407+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-01-13T18:46:00.408+0000] {taskinstance.py:2905} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 401, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/python.py", line 235, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/python.py", line 252, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/dags/drift_monitoring.py", line 99, in retrain_and_log_mlflow
+    mlflow.sklearn.log_model(final_model, "iris_model")
+  File "/home/airflow/.local/lib/python3.11/site-packages/mlflow/sklearn/__init__.py", line 412, in log_model
+    return Model.log(
+           ^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/mlflow/models/model.py", line 696, in log
+    mlflow.tracking.fluent.log_artifacts(local_path, mlflow_model.artifact_path, run_id)
+  File "/home/airflow/.local/lib/python3.11/site-packages/mlflow/tracking/fluent.py", line 1106, in log_artifacts
+    MlflowClient().log_artifacts(run_id, local_dir, artifact_path)
+  File "/home/airflow/.local/lib/python3.11/site-packages/mlflow/tracking/client.py", line 1926, in log_artifacts
+    self._tracking_client.log_artifacts(run_id, local_dir, artifact_path)
+  File "/home/airflow/.local/lib/python3.11/site-packages/mlflow/tracking/_tracking_service/client.py", line 846, in log_artifacts
+    self._get_artifact_repo(run_id).log_artifacts(local_dir, artifact_path)
+  File "/home/airflow/.local/lib/python3.11/site-packages/mlflow/store/artifact/local_artifact_repo.py", line 66, in log_artifacts
+    mkdir(artifact_dir)
+  File "/home/airflow/.local/lib/python3.11/site-packages/mlflow/utils/file_utils.py", line 211, in mkdir
+    raise e
+  File "/home/airflow/.local/lib/python3.11/site-packages/mlflow/utils/file_utils.py", line 208, in mkdir
+    os.makedirs(target, exist_ok=True)
+  File "<frozen os>", line 215, in makedirs
+  File "<frozen os>", line 215, in makedirs
+  File "<frozen os>", line 215, in makedirs
+  [Previous line repeated 2 more times]
+  File "<frozen os>", line 225, in makedirs
+PermissionError: [Errno 13] Permission denied: '/mlflow'
+[2026-01-13T18:46:00.419+0000] {taskinstance.py:1206} INFO - Marking task as UP_FOR_RETRY. dag_id=iris_drift_monitoring, task_id=retrain_model, run_id=scheduled__2026-01-12T00:00:00+00:00, execution_date=20260112T000000, start_date=20260113T184449, end_date=20260113T184600
+[2026-01-13T18:46:00.430+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 10 for task retrain_model ([Errno 13] Permission denied: '/mlflow'; 896)
+[2026-01-13T18:46:00.494+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 1
+[2026-01-13T18:46:00.511+0000] {taskinstance.py:3503} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-01-13T18:46:00.514+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
+[2026-01-13T19:04:26.175+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-01-13T19:04:26.355+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: iris_drift_monitoring.retrain_model scheduled__2026-01-12T00:00:00+00:00 [queued]>
+[2026-01-13T19:04:26.363+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: iris_drift_monitoring.retrain_model scheduled__2026-01-12T00:00:00+00:00 [queued]>
+[2026-01-13T19:04:26.364+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 3
+[2026-01-13T19:04:26.374+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): retrain_model> on 2026-01-12 00:00:00+00:00
+[2026-01-13T19:04:26.381+0000] {standard_task_runner.py:64} INFO - Started process 319 to run task
+[2026-01-13T19:04:26.384+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'iris_drift_monitoring', 'retrain_model', 'scheduled__2026-01-12T00:00:00+00:00', '--job-id', '7', '--raw', '--subdir', 'DAGS_FOLDER/drift_monitoring.py', '--cfg-path', '/tmp/tmpeiee623_']
+[2026-01-13T19:04:26.385+0000] {standard_task_runner.py:91} INFO - Job 7: Subtask retrain_model
+[2026-01-13T19:04:26.450+0000] {task_command.py:426} INFO - Running <TaskInstance: iris_drift_monitoring.retrain_model scheduled__2026-01-12T00:00:00+00:00 [running]> on host 43cb0879a096
+[2026-01-13T19:04:26.517+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='iris_drift_monitoring' AIRFLOW_CTX_TASK_ID='retrain_model' AIRFLOW_CTX_EXECUTION_DATE='2026-01-12T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-01-12T00:00:00+00:00'
+[2026-01-13T19:04:26.519+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-01-13T19:04:26.575+0000] {logging_mixin.py:188} WARNING - 2026/01/13 19:04:26 WARNING mlflow.utils.git_utils: Failed to import Git (the Git executable is probably not on your PATH), so Git SHA is not available. Error: Failed to initialize: Bad git executable.
+The git executable must be specified in one of the following ways:
+    - be included in your $PATH
+    - be set via $GIT_PYTHON_GIT_EXECUTABLE
+    - explicitly set via git.refresh(<full-path-to-git-executable>)
+
+All git commands will error until this is rectified.
+
+This initial message can be silenced or aggravated in the future by setting the
+$GIT_PYTHON_REFRESH environment variable. Use one of the following values:
+    - quiet|q|silence|s|silent|none|n|0: for no message or exception
+    - warn|w|warning|log|l|1: for a warning message (logging level CRITICAL, displayed by default)
+    - error|e|exception|raise|r|2: for a raised exception
+
+Example:
+    export GIT_PYTHON_REFRESH=quiet
+[2026-01-13T19:04:26.630+0000] {drift_monitoring.py:78} INFO - Starting PyCaret retraining with MLflow...
+[2026-01-13T19:04:30.573+0000] {logging_mixin.py:188} WARNING - Processing:   0%|          | 0/69 [00:00<?, ?it/s]
+[2026-01-13T19:04:31.130+0000] {logging_mixin.py:188} WARNING - Processing:   7%|7         | 5/69 [00:00<00:07,  8.98it/s]
+[2026-01-13T19:04:31.433+0000] {logging_mixin.py:188} WARNING - Processing:  10%|#         | 7/69 [00:00<00:07,  7.94it/s]
+[2026-01-13T19:04:31.805+0000] {logging_mixin.py:188} WARNING - Processing:  13%|#3        | 9/69 [00:01<00:08,  6.82it/s]
+[2026-01-13T19:04:32.037+0000] {logging_mixin.py:188} WARNING - Processing:  16%|#5        | 11/69 [00:01<00:07,  7.33it/s]
+[2026-01-13T19:04:32.379+0000] {logging_mixin.py:188} WARNING - Processing:  19%|#8        | 13/69 [00:01<00:08,  6.78it/s]
+[2026-01-13T19:04:32.586+0000] {logging_mixin.py:188} WARNING - Processing:  22%|##1       | 15/69 [00:02<00:07,  7.48it/s]
+[2026-01-13T19:04:32.919+0000] {logging_mixin.py:188} WARNING - Processing:  25%|##4       | 17/69 [00:02<00:07,  6.95it/s]
+[2026-01-13T19:04:33.106+0000] {logging_mixin.py:188} WARNING - Processing:  28%|##7       | 19/69 [00:02<00:06,  7.79it/s]
+[2026-01-13T19:04:33.608+0000] {logging_mixin.py:188} WARNING - Processing:  30%|###       | 21/69 [00:03<00:07,  6.03it/s]
+[2026-01-13T19:04:33.815+0000] {logging_mixin.py:188} WARNING - Processing:  33%|###3      | 23/69 [00:03<00:06,  6.81it/s]
+[2026-01-13T19:04:34.101+0000] {logging_mixin.py:188} WARNING - Processing:  36%|###6      | 25/69 [00:03<00:06,  6.86it/s]
+[2026-01-13T19:04:34.296+0000] {logging_mixin.py:188} WARNING - Processing:  39%|###9      | 27/69 [00:03<00:05,  7.62it/s]
+[2026-01-13T19:04:36.859+0000] {logging_mixin.py:188} WARNING - Processing:  42%|####2     | 29/69 [00:06<00:19,  2.09it/s]
+[2026-01-13T19:04:37.072+0000] {logging_mixin.py:188} WARNING - Processing:  45%|####4     | 31/69 [00:06<00:13,  2.73it/s]
+[2026-01-13T19:04:37.369+0000] {logging_mixin.py:188} WARNING - Processing:  48%|####7     | 33/69 [00:06<00:10,  3.33it/s]
+[2026-01-13T19:04:37.583+0000] {logging_mixin.py:188} WARNING - Processing:  51%|#####     | 35/69 [00:07<00:08,  4.12it/s]
+[2026-01-13T19:04:39.117+0000] {logging_mixin.py:188} WARNING - Processing:  54%|#####3    | 37/69 [00:08<00:12,  2.50it/s]
+[2026-01-13T19:04:39.350+0000] {logging_mixin.py:188} WARNING - Processing:  57%|#####6    | 39/69 [00:08<00:09,  3.18it/s]
+[2026-01-13T19:04:41.758+0000] {logging_mixin.py:188} WARNING - Processing:  59%|#####9    | 41/69 [00:11<00:16,  1.72it/s]
+[2026-01-13T19:04:41.961+0000] {logging_mixin.py:188} WARNING - Processing:  62%|######2   | 43/69 [00:11<00:11,  2.29it/s]
+[2026-01-13T19:04:42.262+0000] {logging_mixin.py:188} WARNING - Processing:  65%|######5   | 45/69 [00:11<00:08,  2.84it/s]
+[2026-01-13T19:04:42.457+0000] {logging_mixin.py:188} WARNING - Processing:  68%|######8   | 47/69 [00:11<00:06,  3.63it/s]
+[2026-01-13T19:04:44.480+0000] {logging_mixin.py:188} WARNING - Processing:  71%|#######1  | 49/69 [00:13<00:09,  2.02it/s]
+[2026-01-13T19:04:44.693+0000] {logging_mixin.py:188} WARNING - Processing:  74%|#######3  | 51/69 [00:14<00:06,  2.64it/s]
+[2026-01-13T19:11:01.107+0000] {logging_mixin.py:188} WARNING - Processing:  77%|#######6  | 53/69 [06:30<15:07, 56.73s/it]
+[2026-01-13T19:11:01.336+0000] {logging_mixin.py:188} WARNING - Processing:  80%|#######9  | 55/69 [06:30<09:16, 39.74s/it]
+[2026-01-13T19:14:49.485+0000] {local_task_job_runner.py:124} ERROR - Received SIGTERM. Terminating subprocesses
+[2026-01-13T19:14:49.488+0000] {process_utils.py:132} INFO - Sending 15 to group 319. PIDs of all processes in the group: [319]
+[2026-01-13T19:14:49.489+0000] {process_utils.py:87} INFO - Sending the signal 15 to group 319
+[2026-01-13T19:14:49.856+0000] {taskinstance.py:2611} ERROR - Received SIGTERM. Terminating subprocesses.
