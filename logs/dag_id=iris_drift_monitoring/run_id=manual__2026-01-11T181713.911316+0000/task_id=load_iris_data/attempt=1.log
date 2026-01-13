@@ -1,0 +1,18 @@
+[2026-01-11T18:17:24.615+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-01-11T18:17:24.640+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: iris_drift_monitoring.load_iris_data manual__2026-01-11T18:17:13.911316+00:00 [queued]>
+[2026-01-11T18:17:24.646+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: iris_drift_monitoring.load_iris_data manual__2026-01-11T18:17:13.911316+00:00 [queued]>
+[2026-01-11T18:17:24.646+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 3
+[2026-01-11T18:17:24.657+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): load_iris_data> on 2026-01-11 18:17:13.911316+00:00
+[2026-01-11T18:17:24.711+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'iris_drift_monitoring', 'load_iris_data', 'manual__2026-01-11T18:17:13.911316+00:00', '--job-id', '8', '--raw', '--subdir', 'DAGS_FOLDER/drift_monitoring.py', '--cfg-path', '/tmp/tmpxrcnv4qo']
+[2026-01-11T18:17:24.767+0000] {standard_task_runner.py:64} INFO - Started process 430 to run task
+[2026-01-11T18:17:24.943+0000] {standard_task_runner.py:91} INFO - Job 8: Subtask load_iris_data
+[2026-01-11T18:17:27.187+0000] {task_command.py:426} INFO - Running <TaskInstance: iris_drift_monitoring.load_iris_data manual__2026-01-11T18:17:13.911316+00:00 [running]> on host 636d39d2c851
+[2026-01-11T18:17:27.374+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='iris_drift_monitoring' AIRFLOW_CTX_TASK_ID='load_iris_data' AIRFLOW_CTX_EXECUTION_DATE='2026-01-11T18:17:13.911316+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-01-11T18:17:13.911316+00:00'
+[2026-01-11T18:17:27.479+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-01-11T18:17:28.744+0000] {drift_monitoring.py:43} INFO - ✓ Loaded 150 ref, 120 current samples
+[2026-01-11T18:17:28.745+0000] {python.py:237} INFO - Done. Returned value was: None
+[2026-01-11T18:17:28.745+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-01-11T18:17:28.791+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=iris_drift_monitoring, task_id=load_iris_data, run_id=manual__2026-01-11T18:17:13.911316+00:00, execution_date=20260111T181713, start_date=20260111T181724, end_date=20260111T181728
+[2026-01-11T18:17:28.842+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 0
+[2026-01-11T18:17:29.029+0000] {taskinstance.py:3503} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-01-11T18:17:29.141+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

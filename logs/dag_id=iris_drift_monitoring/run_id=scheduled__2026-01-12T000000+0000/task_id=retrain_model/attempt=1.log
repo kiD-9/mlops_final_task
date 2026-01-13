@@ -1,0 +1,108 @@
+[2026-01-13T15:32:14.792+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-01-13T15:32:14.932+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: iris_drift_monitoring.retrain_model scheduled__2026-01-12T00:00:00+00:00 [queued]>
+[2026-01-13T15:32:14.938+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: iris_drift_monitoring.retrain_model scheduled__2026-01-12T00:00:00+00:00 [queued]>
+[2026-01-13T15:32:14.939+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 3
+[2026-01-13T15:32:14.953+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): retrain_model> on 2026-01-12 00:00:00+00:00
+[2026-01-13T15:32:14.961+0000] {standard_task_runner.py:64} INFO - Started process 246 to run task
+[2026-01-13T15:32:14.966+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'iris_drift_monitoring', 'retrain_model', 'scheduled__2026-01-12T00:00:00+00:00', '--job-id', '15', '--raw', '--subdir', 'DAGS_FOLDER/drift_monitoring.py', '--cfg-path', '/tmp/tmpj5vhizuh']
+[2026-01-13T15:32:14.971+0000] {standard_task_runner.py:91} INFO - Job 15: Subtask retrain_model
+[2026-01-13T15:32:15.031+0000] {task_command.py:426} INFO - Running <TaskInstance: iris_drift_monitoring.retrain_model scheduled__2026-01-12T00:00:00+00:00 [running]> on host 3199d4ac7793
+[2026-01-13T15:32:15.091+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='iris_drift_monitoring' AIRFLOW_CTX_TASK_ID='retrain_model' AIRFLOW_CTX_EXECUTION_DATE='2026-01-12T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-01-12T00:00:00+00:00'
+[2026-01-13T15:32:15.092+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-01-13T15:32:15.114+0000] {drift_monitoring.py:74} INFO - 🚀 Starting PyCaret retraining...
+[2026-01-13T15:32:19.487+0000] {logging_mixin.py:188} WARNING - 2026/01/13 15:32:19 INFO mlflow.tracking.fluent: Experiment with name 'clf-default-name' does not exist. Creating a new experiment.
+[2026-01-13T15:32:19.542+0000] {logging_mixin.py:188} WARNING - 2026/01/13 15:32:19 WARNING mlflow.utils.git_utils: Failed to import Git (the Git executable is probably not on your PATH), so Git SHA is not available. Error: Failed to initialize: Bad git executable.
+The git executable must be specified in one of the following ways:
+    - be included in your $PATH
+    - be set via $GIT_PYTHON_GIT_EXECUTABLE
+    - explicitly set via git.refresh(<full-path-to-git-executable>)
+
+All git commands will error until this is rectified.
+
+This initial message can be silenced or aggravated in the future by setting the
+$GIT_PYTHON_REFRESH environment variable. Use one of the following values:
+    - quiet|q|silence|s|silent|none|n|0: for no message or exception
+    - warn|w|warning|log|l|1: for a warning message (logging level CRITICAL, displayed by default)
+    - error|e|exception|raise|r|2: for a raised exception
+
+Example:
+    export GIT_PYTHON_REFRESH=quiet
+[2026-01-13T15:32:19.747+0000] {logging_mixin.py:188} WARNING - Processing:   0%|          | 0/69 [00:00<?, ?it/s]
+[2026-01-13T15:32:20.157+0000] {logging_mixin.py:188} WARNING - Processing:   7%|7         | 5/69 [00:00<00:05, 12.20it/s]
+[2026-01-13T15:32:20.334+0000] {logging_mixin.py:188} WARNING - Processing:  10%|#         | 7/69 [00:00<00:05, 11.85it/s]
+[2026-01-13T15:32:20.667+0000] {logging_mixin.py:188} WARNING - Processing:  13%|#3        | 9/69 [00:00<00:06,  8.90it/s]
+[2026-01-13T15:32:20.831+0000] {logging_mixin.py:188} WARNING - Processing:  16%|#5        | 11/69 [00:01<00:05,  9.76it/s]
+[2026-01-13T15:32:21.097+0000] {logging_mixin.py:188} WARNING - Processing:  19%|#8        | 13/69 [00:01<00:06,  8.92it/s]
+[2026-01-13T15:32:21.257+0000] {logging_mixin.py:188} WARNING - Processing:  22%|##1       | 15/69 [00:01<00:05,  9.79it/s]
+[2026-01-13T15:32:21.534+0000] {logging_mixin.py:188} WARNING - Processing:  25%|##4       | 17/69 [00:01<00:05,  8.83it/s]
+[2026-01-13T15:32:21.697+0000] {logging_mixin.py:188} WARNING - Processing:  28%|##7       | 19/69 [00:01<00:05,  9.66it/s]
+[2026-01-13T15:32:22.142+0000] {logging_mixin.py:188} WARNING - Processing:  30%|###       | 21/69 [00:02<00:06,  7.15it/s]
+[2026-01-13T15:32:22.325+0000] {logging_mixin.py:188} WARNING - Processing:  33%|###3      | 23/69 [00:02<00:05,  7.98it/s]
+[2026-01-13T15:32:22.586+0000] {logging_mixin.py:188} WARNING - Processing:  36%|###6      | 25/69 [00:02<00:05,  7.88it/s]
+[2026-01-13T15:32:22.749+0000] {logging_mixin.py:188} WARNING - Processing:  39%|###9      | 27/69 [00:03<00:04,  8.84it/s]
+[2026-01-13T15:32:24.956+0000] {logging_mixin.py:188} WARNING - Processing:  42%|####2     | 29/69 [00:05<00:16,  2.43it/s]
+[2026-01-13T15:32:25.133+0000] {logging_mixin.py:188} WARNING - Processing:  45%|####4     | 31/69 [00:05<00:11,  3.18it/s]
+[2026-01-13T15:32:25.405+0000] {logging_mixin.py:188} WARNING - Processing:  48%|####7     | 33/69 [00:05<00:09,  3.84it/s]
+[2026-01-13T15:32:25.581+0000] {logging_mixin.py:188} WARNING - Processing:  51%|#####     | 35/69 [00:05<00:07,  4.79it/s]
+[2026-01-13T15:32:26.814+0000] {logging_mixin.py:188} WARNING - Processing:  54%|#####3    | 37/69 [00:07<00:10,  3.02it/s]
+[2026-01-13T15:32:26.977+0000] {logging_mixin.py:188} WARNING - Processing:  57%|#####6    | 39/69 [00:07<00:07,  3.90it/s]
+[2026-01-13T15:32:29.574+0000] {logging_mixin.py:188} WARNING - Processing:  59%|#####9    | 41/69 [00:09<00:15,  1.76it/s]
+[2026-01-13T15:32:29.750+0000] {logging_mixin.py:188} WARNING - Processing:  62%|######2   | 43/69 [00:10<00:11,  2.35it/s]
+[2026-01-13T15:32:30.008+0000] {logging_mixin.py:188} WARNING - Processing:  65%|######5   | 45/69 [00:10<00:08,  2.98it/s]
+[2026-01-13T15:32:30.174+0000] {logging_mixin.py:188} WARNING - Processing:  68%|######8   | 47/69 [00:10<00:05,  3.85it/s]
+[2026-01-13T15:32:31.947+0000] {logging_mixin.py:188} WARNING - Processing:  71%|#######1  | 49/69 [00:12<00:08,  2.23it/s]
+[2026-01-13T15:32:32.126+0000] {logging_mixin.py:188} WARNING - Processing:  74%|#######3  | 51/69 [00:12<00:06,  2.94it/s]
+[2026-01-13T15:32:32.864+0000] {logging_mixin.py:188} WARNING - Processing:  77%|#######6  | 53/69 [00:13<00:05,  2.87it/s]
+[2026-01-13T15:32:33.046+0000] {logging_mixin.py:188} WARNING - Processing:  80%|#######9  | 55/69 [00:13<00:03,  3.68it/s]
+[2026-01-13T15:32:35.109+0000] {logging_mixin.py:188} WARNING - Processing:  83%|########2 | 57/69 [00:15<00:05,  2.00it/s]
+[2026-01-13T15:32:35.288+0000] {logging_mixin.py:188} WARNING - Processing:  86%|########5 | 59/69 [00:15<00:03,  2.66it/s]
+[2026-01-13T15:32:40.447+0000] {logging_mixin.py:188} WARNING - Processing:  88%|########8 | 61/69 [00:20<00:08,  1.04s/it]
+[2026-01-13T15:32:40.625+0000] {logging_mixin.py:188} WARNING - Processing:  91%|#########1| 63/69 [00:20<00:04,  1.33it/s]
+[2026-01-13T15:32:40.876+0000] {logging_mixin.py:188} WARNING - Processing:  94%|#########4| 65/69 [00:21<00:02,  1.77it/s]
+[2026-01-13T15:32:41.055+0000] {logging_mixin.py:188} WARNING - Processing:  97%|#########7| 67/69 [00:21<00:00,  2.37it/s]
+[2026-01-13T15:32:41.245+0000] {logging_mixin.py:188} WARNING - Processing: 100%|##########| 69/69 [00:21<00:00,  3.09it/s]
+[2026-01-13T15:32:41.246+0000] {logging_mixin.py:188} WARNING -                                                            
+[2026-01-13T15:32:45.308+0000] {logging_mixin.py:188} INFO -                                     Model  Accuracy     AUC  Recall   Prec.  \
+qda       Quadratic Discriminant Analysis    0.9833  0.0000  0.9833  0.9867   
+lr                    Logistic Regression    0.9750  0.0000  0.9750  0.9800   
+knn                K Neighbors Classifier    0.9750  0.9865  0.9750  0.9800   
+lda          Linear Discriminant Analysis    0.9750  0.0000  0.9750  0.9800   
+et                 Extra Trees Classifier    0.9750  0.9979  0.9750  0.9800   
+gbc          Gradient Boosting Classifier    0.9667  0.0000  0.9667  0.9700   
+xgboost         Extreme Gradient Boosting    0.9667  0.9979  0.9667  0.9700   
+lightgbm  Light Gradient Boosting Machine    0.9667  0.9969  0.9667  0.9700   
+catboost              CatBoost Classifier    0.9667  0.9979  0.9667  0.9733   
+rf               Random Forest Classifier    0.9583  0.9979  0.9583  0.9633   
+dt               Decision Tree Classifier    0.9500  0.9625  0.9500  0.9567   
+ada                  Ada Boost Classifier    0.9500  0.0000  0.9500  0.9589   
+nb                            Naive Bayes    0.9417  0.9938  0.9417  0.9467   
+ridge                    Ridge Classifier    0.8417  0.0000  0.8417  0.8572   
+svm                   SVM - Linear Kernel    0.8000  0.0000  0.8000  0.7529   
+dummy                    Dummy Classifier    0.3333  0.5000  0.3333  0.1111   
+
+              F1   Kappa     MCC  TT (Sec)  
+qda       0.9831  0.9750  0.9769     0.027  
+lr        0.9746  0.9625  0.9653     0.041  
+knn       0.9746  0.9625  0.9653     0.033  
+lda       0.9746  0.9625  0.9653     0.026  
+et        0.9746  0.9625  0.9653     0.177  
+gbc       0.9664  0.9500  0.9519     0.260  
+xgboost   0.9664  0.9500  0.9519     0.074  
+lightgbm  0.9664  0.9500  0.9519     0.206  
+catboost  0.9661  0.9500  0.9537     0.516  
+rf        0.9579  0.9375  0.9403     0.221  
+dt        0.9495  0.9250  0.9287     0.027  
+ada       0.9486  0.9250  0.9302     0.123  
+nb        0.9413  0.9125  0.9153     0.026  
+ridge     0.8373  0.7625  0.7733     0.026  
+svm       0.7495  0.7000  0.7547     0.044  
+dummy     0.1667  0.0000  0.0000     0.025  
+[2026-01-13T15:32:45.858+0000] {logging_mixin.py:188} INFO - Transformation Pipeline and Model Successfully Saved
+[2026-01-13T15:32:46.027+0000] {drift_monitoring.py:90} INFO - ✅ PyCaret model retrained and saved!
+[2026-01-13T15:32:46.027+0000] {python.py:237} INFO - Done. Returned value was: None
+[2026-01-13T15:32:46.028+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-01-13T15:32:46.034+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=iris_drift_monitoring, task_id=retrain_model, run_id=scheduled__2026-01-12T00:00:00+00:00, execution_date=20260112T000000, start_date=20260113T153214, end_date=20260113T153246
+[2026-01-13T15:32:46.042+0000] {logging_mixin.py:188} WARNING - 
+[2026-01-13T15:32:46.110+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 0
+[2026-01-13T15:32:46.119+0000] {taskinstance.py:3503} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-01-13T15:32:46.122+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

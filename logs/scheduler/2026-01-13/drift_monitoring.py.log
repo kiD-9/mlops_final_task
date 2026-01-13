@@ -1,0 +1,190 @@
+[2026-01-13T15:32:03.538+0000] {processor.py:161} INFO - Started process (PID=167) to work on /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:32:03.539+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/drift_monitoring.py for tasks to queue
+[2026-01-13T15:32:03.541+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:32:03.540+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:32:06.111+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:32:06.111+0000] {font_manager.py:1547} INFO - generated new fontManager
+[2026-01-13T15:32:08.171+0000] {processor.py:840} INFO - DAG(s) 'iris_drift_monitoring' retrieved from /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:32:08.333+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:32:08.332+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-01-13T15:32:08.351+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:32:08.351+0000] {dag.py:3947} INFO - Setting next_dagrun for iris_drift_monitoring to 2026-01-13 00:00:00+00:00, run_after=2026-01-14 00:00:00+00:00
+[2026-01-13T15:32:08.365+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/drift_monitoring.py took 4.832 seconds
+[2026-01-13T15:32:38.537+0000] {processor.py:161} INFO - Started process (PID=860) to work on /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:32:38.539+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/drift_monitoring.py for tasks to queue
+[2026-01-13T15:32:38.541+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:32:38.541+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:32:41.113+0000] {processor.py:840} INFO - DAG(s) 'iris_drift_monitoring' retrieved from /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:32:41.260+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:32:41.260+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-01-13T15:32:41.275+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:32:41.275+0000] {dag.py:3947} INFO - Setting next_dagrun for iris_drift_monitoring to 2026-01-13 00:00:00+00:00, run_after=2026-01-14 00:00:00+00:00
+[2026-01-13T15:32:41.291+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/drift_monitoring.py took 2.765 seconds
+[2026-01-13T15:33:11.441+0000] {processor.py:161} INFO - Started process (PID=933) to work on /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:33:11.442+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/drift_monitoring.py for tasks to queue
+[2026-01-13T15:33:11.444+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:33:11.444+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:33:13.770+0000] {processor.py:840} INFO - DAG(s) 'iris_drift_monitoring' retrieved from /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:33:13.789+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:33:13.788+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-01-13T15:33:13.802+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:33:13.802+0000] {dag.py:3947} INFO - Setting next_dagrun for iris_drift_monitoring to 2026-01-13 00:00:00+00:00, run_after=2026-01-14 00:00:00+00:00
+[2026-01-13T15:33:13.866+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/drift_monitoring.py took 2.430 seconds
+[2026-01-13T15:33:43.991+0000] {processor.py:161} INFO - Started process (PID=954) to work on /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:33:43.992+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/drift_monitoring.py for tasks to queue
+[2026-01-13T15:33:43.994+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:33:43.993+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:33:46.199+0000] {processor.py:840} INFO - DAG(s) 'iris_drift_monitoring' retrieved from /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:33:46.217+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:33:46.217+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-01-13T15:33:46.232+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:33:46.232+0000] {dag.py:3947} INFO - Setting next_dagrun for iris_drift_monitoring to 2026-01-13 00:00:00+00:00, run_after=2026-01-14 00:00:00+00:00
+[2026-01-13T15:33:46.369+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/drift_monitoring.py took 2.382 seconds
+[2026-01-13T15:34:16.512+0000] {processor.py:161} INFO - Started process (PID=975) to work on /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:34:16.513+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/drift_monitoring.py for tasks to queue
+[2026-01-13T15:34:16.514+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:34:16.514+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:34:18.580+0000] {processor.py:840} INFO - DAG(s) 'iris_drift_monitoring' retrieved from /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:34:18.598+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:34:18.597+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-01-13T15:34:18.723+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:34:18.722+0000] {dag.py:3947} INFO - Setting next_dagrun for iris_drift_monitoring to 2026-01-13 00:00:00+00:00, run_after=2026-01-14 00:00:00+00:00
+[2026-01-13T15:34:18.735+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/drift_monitoring.py took 2.228 seconds
+[2026-01-13T15:34:48.896+0000] {processor.py:161} INFO - Started process (PID=996) to work on /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:34:48.897+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/drift_monitoring.py for tasks to queue
+[2026-01-13T15:34:48.899+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:34:48.899+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:34:51.066+0000] {processor.py:840} INFO - DAG(s) 'iris_drift_monitoring' retrieved from /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:34:51.192+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:34:51.192+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-01-13T15:34:51.205+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:34:51.204+0000] {dag.py:3947} INFO - Setting next_dagrun for iris_drift_monitoring to 2026-01-13 00:00:00+00:00, run_after=2026-01-14 00:00:00+00:00
+[2026-01-13T15:34:51.226+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/drift_monitoring.py took 2.334 seconds
+[2026-01-13T15:35:21.385+0000] {processor.py:161} INFO - Started process (PID=1017) to work on /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:35:21.385+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/drift_monitoring.py for tasks to queue
+[2026-01-13T15:35:21.387+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:35:21.386+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:35:23.546+0000] {processor.py:840} INFO - DAG(s) 'iris_drift_monitoring' retrieved from /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:35:23.563+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:35:23.562+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-01-13T15:35:23.575+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:35:23.575+0000] {dag.py:3947} INFO - Setting next_dagrun for iris_drift_monitoring to 2026-01-13 00:00:00+00:00, run_after=2026-01-14 00:00:00+00:00
+[2026-01-13T15:35:23.596+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/drift_monitoring.py took 2.216 seconds
+[2026-01-13T15:35:53.760+0000] {processor.py:161} INFO - Started process (PID=1038) to work on /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:35:53.761+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/drift_monitoring.py for tasks to queue
+[2026-01-13T15:35:53.762+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:35:53.762+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:35:55.926+0000] {processor.py:840} INFO - DAG(s) 'iris_drift_monitoring' retrieved from /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:35:55.945+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:35:55.945+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-01-13T15:35:55.960+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:35:55.960+0000] {dag.py:3947} INFO - Setting next_dagrun for iris_drift_monitoring to 2026-01-13 00:00:00+00:00, run_after=2026-01-14 00:00:00+00:00
+[2026-01-13T15:35:56.087+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/drift_monitoring.py took 2.332 seconds
+[2026-01-13T15:36:26.249+0000] {processor.py:161} INFO - Started process (PID=1059) to work on /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:36:26.249+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/drift_monitoring.py for tasks to queue
+[2026-01-13T15:36:26.251+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:36:26.251+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:36:28.488+0000] {processor.py:840} INFO - DAG(s) 'iris_drift_monitoring' retrieved from /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:36:28.508+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:36:28.508+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-01-13T15:36:28.635+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:36:28.635+0000] {dag.py:3947} INFO - Setting next_dagrun for iris_drift_monitoring to 2026-01-13 00:00:00+00:00, run_after=2026-01-14 00:00:00+00:00
+[2026-01-13T15:36:28.651+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/drift_monitoring.py took 2.408 seconds
+[2026-01-13T15:36:58.801+0000] {processor.py:161} INFO - Started process (PID=1080) to work on /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:36:58.802+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/drift_monitoring.py for tasks to queue
+[2026-01-13T15:36:58.804+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:36:58.803+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:37:00.862+0000] {processor.py:840} INFO - DAG(s) 'iris_drift_monitoring' retrieved from /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:37:01.000+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:37:01.000+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-01-13T15:37:01.015+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:37:01.015+0000] {dag.py:3947} INFO - Setting next_dagrun for iris_drift_monitoring to 2026-01-13 00:00:00+00:00, run_after=2026-01-14 00:00:00+00:00
+[2026-01-13T15:37:01.040+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/drift_monitoring.py took 2.245 seconds
+[2026-01-13T15:37:31.211+0000] {processor.py:161} INFO - Started process (PID=1101) to work on /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:37:31.212+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/drift_monitoring.py for tasks to queue
+[2026-01-13T15:37:31.214+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:37:31.213+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:37:33.411+0000] {processor.py:840} INFO - DAG(s) 'iris_drift_monitoring' retrieved from /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:37:33.428+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:37:33.428+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-01-13T15:37:33.441+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:37:33.441+0000] {dag.py:3947} INFO - Setting next_dagrun for iris_drift_monitoring to 2026-01-13 00:00:00+00:00, run_after=2026-01-14 00:00:00+00:00
+[2026-01-13T15:37:33.463+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/drift_monitoring.py took 2.256 seconds
+[2026-01-13T15:38:03.616+0000] {processor.py:161} INFO - Started process (PID=1122) to work on /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:38:03.617+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/drift_monitoring.py for tasks to queue
+[2026-01-13T15:38:03.619+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:38:03.618+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:38:05.793+0000] {processor.py:840} INFO - DAG(s) 'iris_drift_monitoring' retrieved from /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:38:05.812+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:38:05.812+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-01-13T15:38:05.829+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:38:05.828+0000] {dag.py:3947} INFO - Setting next_dagrun for iris_drift_monitoring to 2026-01-13 00:00:00+00:00, run_after=2026-01-14 00:00:00+00:00
+[2026-01-13T15:38:05.969+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/drift_monitoring.py took 2.357 seconds
+[2026-01-13T15:38:36.121+0000] {processor.py:161} INFO - Started process (PID=1143) to work on /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:38:36.122+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/drift_monitoring.py for tasks to queue
+[2026-01-13T15:38:36.123+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:38:36.123+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:38:38.580+0000] {processor.py:840} INFO - DAG(s) 'iris_drift_monitoring' retrieved from /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:38:38.601+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:38:38.600+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-01-13T15:38:38.732+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:38:38.732+0000] {dag.py:3947} INFO - Setting next_dagrun for iris_drift_monitoring to 2026-01-13 00:00:00+00:00, run_after=2026-01-14 00:00:00+00:00
+[2026-01-13T15:38:38.756+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/drift_monitoring.py took 2.641 seconds
+[2026-01-13T15:39:08.892+0000] {processor.py:161} INFO - Started process (PID=1164) to work on /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:39:08.893+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/drift_monitoring.py for tasks to queue
+[2026-01-13T15:39:08.894+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:39:08.894+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:39:11.211+0000] {processor.py:840} INFO - DAG(s) 'iris_drift_monitoring' retrieved from /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:39:11.349+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:39:11.348+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-01-13T15:39:11.362+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:39:11.362+0000] {dag.py:3947} INFO - Setting next_dagrun for iris_drift_monitoring to 2026-01-13 00:00:00+00:00, run_after=2026-01-14 00:00:00+00:00
+[2026-01-13T15:39:11.382+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/drift_monitoring.py took 2.495 seconds
+[2026-01-13T15:39:41.529+0000] {processor.py:161} INFO - Started process (PID=1185) to work on /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:39:41.530+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/drift_monitoring.py for tasks to queue
+[2026-01-13T15:39:41.532+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:39:41.532+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:39:43.876+0000] {processor.py:840} INFO - DAG(s) 'iris_drift_monitoring' retrieved from /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:39:43.895+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:39:43.895+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-01-13T15:39:43.913+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:39:43.913+0000] {dag.py:3947} INFO - Setting next_dagrun for iris_drift_monitoring to 2026-01-13 00:00:00+00:00, run_after=2026-01-14 00:00:00+00:00
+[2026-01-13T15:39:43.936+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/drift_monitoring.py took 2.411 seconds
+[2026-01-13T15:40:14.099+0000] {processor.py:161} INFO - Started process (PID=1206) to work on /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:40:14.100+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/drift_monitoring.py for tasks to queue
+[2026-01-13T15:40:14.101+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:40:14.101+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:40:16.448+0000] {processor.py:840} INFO - DAG(s) 'iris_drift_monitoring' retrieved from /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:40:16.467+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:40:16.466+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-01-13T15:40:16.483+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:40:16.483+0000] {dag.py:3947} INFO - Setting next_dagrun for iris_drift_monitoring to 2026-01-13 00:00:00+00:00, run_after=2026-01-14 00:00:00+00:00
+[2026-01-13T15:40:16.508+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/drift_monitoring.py took 2.413 seconds
+[2026-01-13T15:40:46.663+0000] {processor.py:161} INFO - Started process (PID=1227) to work on /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:40:46.664+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/drift_monitoring.py for tasks to queue
+[2026-01-13T15:40:46.665+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:40:46.665+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:40:48.709+0000] {processor.py:840} INFO - DAG(s) 'iris_drift_monitoring' retrieved from /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:40:48.724+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:40:48.724+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-01-13T15:40:48.849+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:40:48.849+0000] {dag.py:3947} INFO - Setting next_dagrun for iris_drift_monitoring to 2026-01-13 00:00:00+00:00, run_after=2026-01-14 00:00:00+00:00
+[2026-01-13T15:40:48.863+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/drift_monitoring.py took 2.205 seconds
+[2026-01-13T15:41:19.013+0000] {processor.py:161} INFO - Started process (PID=1248) to work on /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:41:19.013+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/drift_monitoring.py for tasks to queue
+[2026-01-13T15:41:19.015+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:41:19.015+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:41:21.209+0000] {processor.py:840} INFO - DAG(s) 'iris_drift_monitoring' retrieved from /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:41:21.336+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:41:21.336+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-01-13T15:41:21.349+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:41:21.349+0000] {dag.py:3947} INFO - Setting next_dagrun for iris_drift_monitoring to 2026-01-13 00:00:00+00:00, run_after=2026-01-14 00:00:00+00:00
+[2026-01-13T15:41:21.373+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/drift_monitoring.py took 2.365 seconds
+[2026-01-13T15:41:51.532+0000] {processor.py:161} INFO - Started process (PID=1269) to work on /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:41:51.533+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/drift_monitoring.py for tasks to queue
+[2026-01-13T15:41:51.534+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:41:51.534+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:41:53.673+0000] {processor.py:840} INFO - DAG(s) 'iris_drift_monitoring' retrieved from /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:41:53.811+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:41:53.811+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-01-13T15:41:53.823+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:41:53.823+0000] {dag.py:3947} INFO - Setting next_dagrun for iris_drift_monitoring to 2026-01-13 00:00:00+00:00, run_after=2026-01-14 00:00:00+00:00
+[2026-01-13T15:41:53.844+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/drift_monitoring.py took 2.317 seconds
+[2026-01-13T15:42:24.000+0000] {processor.py:161} INFO - Started process (PID=1290) to work on /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:42:24.001+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/drift_monitoring.py for tasks to queue
+[2026-01-13T15:42:24.003+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:42:24.003+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:42:26.394+0000] {processor.py:840} INFO - DAG(s) 'iris_drift_monitoring' retrieved from /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:42:26.414+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:42:26.413+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-01-13T15:42:26.430+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:42:26.430+0000] {dag.py:3947} INFO - Setting next_dagrun for iris_drift_monitoring to 2026-01-13 00:00:00+00:00, run_after=2026-01-14 00:00:00+00:00
+[2026-01-13T15:42:26.450+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/drift_monitoring.py took 2.455 seconds
+[2026-01-13T15:42:56.606+0000] {processor.py:161} INFO - Started process (PID=1311) to work on /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:42:56.607+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/drift_monitoring.py for tasks to queue
+[2026-01-13T15:42:56.609+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:42:56.608+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:42:58.742+0000] {processor.py:840} INFO - DAG(s) 'iris_drift_monitoring' retrieved from /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:42:58.759+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:42:58.758+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-01-13T15:42:58.896+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:42:58.895+0000] {dag.py:3947} INFO - Setting next_dagrun for iris_drift_monitoring to 2026-01-13 00:00:00+00:00, run_after=2026-01-14 00:00:00+00:00
+[2026-01-13T15:42:58.919+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/drift_monitoring.py took 2.319 seconds
+[2026-01-13T15:43:29.063+0000] {processor.py:161} INFO - Started process (PID=1332) to work on /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:43:29.064+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/drift_monitoring.py for tasks to queue
+[2026-01-13T15:43:29.065+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:43:29.065+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:43:31.259+0000] {processor.py:840} INFO - DAG(s) 'iris_drift_monitoring' retrieved from /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:43:31.415+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:43:31.415+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-01-13T15:43:31.431+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:43:31.431+0000] {dag.py:3947} INFO - Setting next_dagrun for iris_drift_monitoring to 2026-01-13 00:00:00+00:00, run_after=2026-01-14 00:00:00+00:00
+[2026-01-13T15:43:31.448+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/drift_monitoring.py took 2.390 seconds
+[2026-01-13T15:44:01.592+0000] {processor.py:161} INFO - Started process (PID=1353) to work on /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:44:01.593+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/drift_monitoring.py for tasks to queue
+[2026-01-13T15:44:01.595+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:44:01.595+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:44:03.778+0000] {processor.py:840} INFO - DAG(s) 'iris_drift_monitoring' retrieved from /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:44:03.911+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:44:03.910+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-01-13T15:44:03.925+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:44:03.925+0000] {dag.py:3947} INFO - Setting next_dagrun for iris_drift_monitoring to 2026-01-13 00:00:00+00:00, run_after=2026-01-14 00:00:00+00:00
+[2026-01-13T15:44:03.938+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/drift_monitoring.py took 2.351 seconds
+[2026-01-13T15:44:34.095+0000] {processor.py:161} INFO - Started process (PID=1374) to work on /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:44:34.096+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/drift_monitoring.py for tasks to queue
+[2026-01-13T15:44:34.098+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:44:34.098+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:44:36.442+0000] {processor.py:840} INFO - DAG(s) 'iris_drift_monitoring' retrieved from /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:44:36.459+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:44:36.459+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-01-13T15:44:36.473+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:44:36.473+0000] {dag.py:3947} INFO - Setting next_dagrun for iris_drift_monitoring to 2026-01-13 00:00:00+00:00, run_after=2026-01-14 00:00:00+00:00
+[2026-01-13T15:44:36.495+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/drift_monitoring.py took 2.404 seconds
+[2026-01-13T15:45:06.669+0000] {processor.py:161} INFO - Started process (PID=1395) to work on /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:45:06.670+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/drift_monitoring.py for tasks to queue
+[2026-01-13T15:45:06.672+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:45:06.672+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:45:08.708+0000] {processor.py:840} INFO - DAG(s) 'iris_drift_monitoring' retrieved from /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:45:08.731+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:45:08.730+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-01-13T15:45:08.863+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:45:08.863+0000] {dag.py:3947} INFO - Setting next_dagrun for iris_drift_monitoring to 2026-01-13 00:00:00+00:00, run_after=2026-01-14 00:00:00+00:00
+[2026-01-13T15:45:08.879+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/drift_monitoring.py took 2.215 seconds
+[2026-01-13T15:45:39.022+0000] {processor.py:161} INFO - Started process (PID=1416) to work on /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:45:39.023+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/drift_monitoring.py for tasks to queue
+[2026-01-13T15:45:39.025+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:45:39.024+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:45:41.101+0000] {processor.py:840} INFO - DAG(s) 'iris_drift_monitoring' retrieved from /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:45:41.240+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:45:41.239+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-01-13T15:45:41.253+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:45:41.253+0000] {dag.py:3947} INFO - Setting next_dagrun for iris_drift_monitoring to 2026-01-13 00:00:00+00:00, run_after=2026-01-14 00:00:00+00:00
+[2026-01-13T15:45:41.270+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/drift_monitoring.py took 2.254 seconds
+[2026-01-13T15:46:11.429+0000] {processor.py:161} INFO - Started process (PID=1437) to work on /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:46:11.430+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/drift_monitoring.py for tasks to queue
+[2026-01-13T15:46:11.432+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:46:11.431+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:46:13.592+0000] {processor.py:840} INFO - DAG(s) 'iris_drift_monitoring' retrieved from /opt/airflow/dags/drift_monitoring.py
+[2026-01-13T15:46:13.613+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:46:13.613+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2026-01-13T15:46:13.632+0000] {logging_mixin.py:188} INFO - [2026-01-13T15:46:13.632+0000] {dag.py:3947} INFO - Setting next_dagrun for iris_drift_monitoring to 2026-01-13 00:00:00+00:00, run_after=2026-01-14 00:00:00+00:00
+[2026-01-13T15:46:13.654+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/drift_monitoring.py took 2.230 seconds

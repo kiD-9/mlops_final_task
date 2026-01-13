@@ -1,0 +1,39 @@
+[2026-01-12T19:18:52.613+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-01-12T19:18:52.634+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: iris_drift_monitoring.retrain_model manual__2026-01-12T19:18:43.283530+00:00 [queued]>
+[2026-01-12T19:18:52.641+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: iris_drift_monitoring.retrain_model manual__2026-01-12T19:18:43.283530+00:00 [queued]>
+[2026-01-12T19:18:52.641+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 3
+[2026-01-12T19:18:52.649+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): retrain_model> on 2026-01-12 19:18:43.283530+00:00
+[2026-01-12T19:18:52.656+0000] {standard_task_runner.py:64} INFO - Started process 822 to run task
+[2026-01-12T19:18:52.660+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'iris_drift_monitoring', 'retrain_model', 'manual__2026-01-12T19:18:43.283530+00:00', '--job-id', '19', '--raw', '--subdir', 'DAGS_FOLDER/drift_monitoring.py', '--cfg-path', '/tmp/tmppk3dvtne']
+[2026-01-12T19:18:52.666+0000] {standard_task_runner.py:91} INFO - Job 19: Subtask retrain_model
+[2026-01-12T19:18:52.767+0000] {task_command.py:426} INFO - Running <TaskInstance: iris_drift_monitoring.retrain_model manual__2026-01-12T19:18:43.283530+00:00 [running]> on host 70b1653a9bb9
+[2026-01-12T19:18:52.842+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='iris_drift_monitoring' AIRFLOW_CTX_TASK_ID='retrain_model' AIRFLOW_CTX_EXECUTION_DATE='2026-01-12T19:18:43.283530+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-01-12T19:18:43.283530+00:00'
+[2026-01-12T19:18:52.843+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-01-12T19:18:52.862+0000] {drift_monitoring.py:74} INFO - 🚀 Starting PyCaret retraining...
+[2026-01-12T19:18:52.862+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-01-12T19:18:52.863+0000] {taskinstance.py:2905} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 401, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/python.py", line 235, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/python.py", line 252, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/dags/drift_monitoring.py", line 77, in retrain_iris_model
+    s = setup(
+        ^^^^^^
+TypeError: setup() got an unexpected keyword argument 'silent'
+[2026-01-12T19:18:52.873+0000] {taskinstance.py:1206} INFO - Marking task as UP_FOR_RETRY. dag_id=iris_drift_monitoring, task_id=retrain_model, run_id=manual__2026-01-12T19:18:43.283530+00:00, execution_date=20260112T191843, start_date=20260112T191852, end_date=20260112T191852
+[2026-01-12T19:18:52.883+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 19 for task retrain_model (setup() got an unexpected keyword argument 'silent'; 822)
+[2026-01-12T19:18:52.914+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 1
+[2026-01-12T19:18:52.926+0000] {taskinstance.py:3503} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-01-12T19:18:52.928+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
