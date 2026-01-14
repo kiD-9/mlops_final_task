@@ -7,15 +7,22 @@ x-airflow-common:
     AIRFLOW__CORE__FERNET_KEY: ''
     AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: 'true'
     AIRFLOW__CORE__LOAD_EXAMPLES: 'false'
+    AIRFLOW__API__AUTH_BACKENDS: 'airflow.api.auth.backend.basic_auth'
     AIRFLOW_UID: 50000
+    MLFLOW_TRACKING_URI: http://mlflow:5000
   volumes:
-    - ${PWD}/dags:/opt/airflow/dags:Z
-    - ${PWD}/logs:/opt/airflow/logs
-    - ${PWD}/data:/data
-    - ${PWD}/models:/models
-    - ${PWD}/requirements.txt:/requirements.txt
+    - ./dags:/opt/airflow/dags
+    - ./logs:/opt/airflow/logs
+    - ./data:/opt/airflow/data
+    - ./models:/opt/airflow/models
+    - ./mlruns:/mlruns
     - ./mlflow.db:/mlflow.db
   user: "${AIRFLOW_UID:-50000}:0"
+  networks:
+    - mlops-network
+  depends_on:
+    postgres:
+      condition: service_healthy
 
 services:
   postgres:
@@ -26,22 +33,14 @@ services:
       POSTGRES_DB: airflow
     volumes:
       - postgres-db-volume:/var/lib/postgresql/data
+    networks:
+      - mlops-network
     healthcheck:
       test: ["CMD", "pg_isready", "-U", "airflow"]
       interval: 5s
       retries: 5
     restart: always
 
-  redis:
-    image: redis:latest
-    expose:
-      - 6379
-    healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
-      interval: 5s
-      retries: 5
-    restart: always
-  
   mlflow:
     build: ./mlflow
     ports:
@@ -49,14 +48,17 @@ services:
     volumes:
       - ./mlruns:/mlruns
       - ./mlflow.db:/mlflow.db
-      - mlflow-artifacts:/mlflow
-    user: "0:0"
+    environment:
+      - MLFLOW_TRACKING_URI=http://localhost:5000
+    networks:
+      - mlops-network
     healthcheck:
-      test: ["CMD", "curl", "--fail", "http://localhost:5000/health"]
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
       interval: 10s
       timeout: 5s
-      retries: 10
-      start_period: 20s
+      retries: 5
+      start_period: 30s
+    restart: always
 
   ab-api:
     build: ./flask-api
@@ -65,13 +67,27 @@ services:
     environment:
       - B_TRAFFIC_RATIO=0.3
       - MLFLOW_TRACKING_URI=http://mlflow:5000
+      - SWAGGER_URL=/api/docs
+      - API_URL=/static/swagger.json
     depends_on:
       mlflow:
         condition: service_healthy
     volumes:
       - ./flask-api/logs:/app/logs
-      - ./mlruns:/mlruns:shared
-      - ./mlflow.db:/mlflow.db
+      - ./mlruns:/mlruns
+    networks:
+      - mlops-network
+
+  airflow-init:
+    <<: *airflow-common
+    command: >
+      bash -c "airflow db init &&
+               airflow users create --username admin --password admin --firstname Admin --lastname User --role Admin --email admin@example.com"
+    networks:
+      - mlops-network
+    depends_on:
+      postgres:
+        condition: service_healthy
 
   airflow-webserver:
     <<: *airflow-common
@@ -79,49 +95,26 @@ services:
     ports:
       - 8080:8080
     depends_on:
-      postgres:
-        condition: service_healthy
-      redis:
-        condition: service_healthy
-      mlflow:
-        condition: service_healthy
-    volumes:
-      - ${PWD}/dags:/opt/airflow/dags:Z
-      - ${PWD}/logs:/opt/airflow/logs
-      - ${PWD}/data:/data
-      - ${PWD}/models:/models
-      - ${PWD}/requirements.txt:/requirements.txt
-      - ${PWD}/mlruns:/mlruns:shared
-      - ${PWD}/mlflow.db:/mlflow.db
+      - airflow-init
+      - mlflow
     healthcheck:
       test: ["CMD", "curl", "--fail", "http://localhost:8080/health"]
-      interval: 10s
-      timeout: 5s
-      retries: 20
-      start_period: 60s
+      interval: 30s
+      timeout: 10s
+      retries: 5
     restart: always
 
   airflow-scheduler:
     <<: *airflow-common
     command: scheduler
     depends_on:
-      postgres:
-        condition: service_healthy
-      redis:
-        condition: service_healthy
-      mlflow:
-        condition: service_healthy
-    volumes:
-      - ${PWD}/dags:/opt/airflow/dags:Z
-      - ${PWD}/logs:/opt/airflow/logs
-      - ${PWD}/data:/data
-      - ${PWD}/models:/models
-      - ${PWD}/requirements.txt:/requirements.txt
-      - ${PWD}/mlruns:/mlruns:shared
-      - ${PWD}/mlflow.db:/mlflow.db
+      - airflow-init
+      - mlflow
     restart: always
-
 
 volumes:
   postgres-db-volume:
-  mlflow-artifacts:
+
+networks:
+  mlops-network:
+    driver: bridge

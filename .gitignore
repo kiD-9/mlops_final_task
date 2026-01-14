@@ -1,0 +1,47 @@
+# Логи
+logs/
+*.log
+
+# MLFlow
+mlruns/
+mlflow.db
+
+# Airflow
+airflow.db
+airflow.cfg
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+
+# Virtual Environment
+.venv/
+venv/
+env/
+ENV/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Data and Models
+data/
+models/
+*.csv
+*.pkl
+*.pickle
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Временные файлы
+*~
+*.tmp
+*.temp
